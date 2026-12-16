@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Executive 4-Color Design System
+   1. Crisp White        (#FFFFFF)
+   2. Pastel Light Brown (#F7F2EC surface / #EADFD3 border / #C2A68C accent)
+   3. Professional Blue  (#1E4E8C primary / #EEF4FA soft tint)
+   4. Deep Navy Blue     (#0B1F3A authority headings, executive bands, footer)
+   ========================================================================== */
+@theme {
+  --color-white-pure: #ffffff;
+
+  --color-sand-soft: #f7f2ec;
+  --color-sand-border: #eadfd3;
+  --color-sand-accent: #c2a68c;
+  --color-sand-dark: #9c7d60;
+
+  --color-pro-blue: #1e4e8c;
+  --color-pro-blue-hover: #163b6b;
+  --color-pro-blue-soft: #eef4fa;
+
+  --color-navy: #0b1f3a;
+  --color-navy-body: #42546e;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", "Plus Jakarta Sans", sans-serif;
+}
+
+/* ==========================================================================
+   Base Document & Typography Rules
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #0b1f3a;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ==========================================================================
+   Editorial Cutout Hero — Clean Outline Stroke Layer Over Portrait
+   ========================================================================== */
+.editorial-stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+}
+
+@media (min-width: 768px) {
+  .editorial-stroke-text {
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* ==========================================================================
+   WhatsApp Floating Button Subtle Pulse
+   ========================================================================== */
+@keyframes gentle-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #25d366;
+  animation: gentle-pulse-ring 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  z-index: -1;
+}
