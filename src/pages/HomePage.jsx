@@ -2,208 +2,118 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
-  Globe,
-  ShoppingBag,
-  TrendingUp,
   CheckCircle2,
-  Building2,
   MessageCircle,
+  MapPin,
 } from "lucide-react";
-import { PERSONAL_INFO, VENTURES, SERVICES_LIST } from "../data/portfolioData";
-
-// Highlighted flagship services displayed on the Home page
-const FEATURED_SERVICES = [
-  { ...SERVICES_LIST[0], number: "01", Icon: Globe },
-  { ...SERVICES_LIST[1], number: "02", Icon: ShoppingBag },
-  { ...SERVICES_LIST[5], number: "03", Icon: TrendingUp },
-];
-
-// Core executive metrics shown in the Navy introduction band
-const EXECUTIVE_METRICS = [
-  { value: "4+", label: "Years Building & Scaling Ventures" },
-  { value: "3+", label: "Companies & Brands Under Leadership" },
-  { value: "100+", label: "Web, Software & Digital Projects Delivered" },
-];
+import {
+  PERSONAL_INFO,
+  HERO_STATS,
+  LEADERSHIP_PILLARS,
+  VENTURES,
+  SERVICES_LIST,
+} from "../data/portfolioData";
+import CountUp from "../components/CountUp";
 
 /**
  * HomePage Component
- * Primary landing page featuring:
- * 1. Light editorial hero with centered transparent portrait cutout (img2-cutout.png)
- *    layered cleanly over bold display typography.
- * 2. Deep Navy executive introduction band with img1.jpg and key milestones.
- * 3. Ventures & Companies overview (NetIT Technology & Net Lanka Group).
- * 4. Highlighted core services preview and executive call-to-action.
+ * Clean, professional executive portfolio landing page for N. Nilupul Dissanayaka,
+ * Chairman & Group CEO of Net Lanka Group (Pvt) Ltd and Founder & CEO of NetIT Technology.
+ *
+ * Sections:
+ * 1. Executive Hero — Clean white split layout with img1.jpg and animated CountUp stats.
+ * 2. Our Companies ("Our Portfolio of Industry Leaders") — Official company logos linking
+ *    directly to dedicated detail pages (/services/:slug).
+ * 3. Founder's Vision & Profile — Exact Net Lanka Group vision statement with img2.png.
+ * 4. Flagship Organizations — Net Lanka Group (Pvt) Ltd & NetIT Technology overview.
+ * 5. Direct Consultation CTA — Deep Navy callout card.
  */
 export default function HomePage() {
   return (
     <div>
       {/* =====================================================================
-          1. EDITORIAL HERO SECTION (Light White & Pastel Light Brown Canvas)
+          1. EXECUTIVE HERO SECTION (Light Pastel Brown Canvas)
          ===================================================================== */}
-      <section className="relative z-20 bg-gradient-to-b from-[#F7F2EC] via-[#F7F2EC]/80 to-white pt-10 sm:pt-14 overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          {/* Top Executive Eyebrow & Subtitle */}
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-            <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-[#9C7D60]">
-              <span className="w-6 h-[1.5px] bg-[#C2A68C]" />
-              N. Nilupul Dissanayaka · Kandy, Sri Lanka
-              <span className="w-6 h-[1.5px] bg-[#C2A68C]" />
-            </p>
-            <p className="mt-3 text-sm sm:text-base text-[#42546E] font-medium">
-              Founder, Owner &amp; CEO of{" "}
-              <span className="text-[#0B1F3A] font-semibold">NetIT Technology</span>{" "}
-              &amp; Group CEO of{" "}
-              <span className="text-[#0B1F3A] font-semibold">Net Lanka Group</span>
-            </p>
-          </div>
-
-          {/* Centered Cutout Portrait & Architectural Typography Stage */}
-          <div className="relative flex flex-col items-center justify-end min-h-[380px] sm:min-h-[470px] lg:min-h-[540px]">
-            {/* Subtle Static Pastel Light Brown Architectural Backdrop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 w-[290px] sm:w-[400px] lg:w-[460px] h-[78%] rounded-t-[240px] bg-gradient-to-b from-[#EADFD3]/70 to-[#EADFD3]/20 border-x border-t border-[#EADFD3]"
-            />
-
-            {/* Layer 1 (Back): Bold Display Typography Behind the Cutout Portrait */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-x-0 top-[18%] sm:top-[16%] lg:top-[15%] z-0 text-center leading-[0.94] tracking-[-0.03em]"
-            >
-              <span className="flex items-center justify-center gap-6 sm:gap-20 md:gap-28 lg:gap-40 font-display font-black uppercase text-[40px] sm:text-[70px] md:text-[88px] lg:text-[110px] text-[#0B1F3A]">
-                <span className="-translate-x-2 sm:-translate-x-6 lg:-translate-x-10">
-                  FOUNDER
-                </span>
-                <span className="-translate-x-5 sm:-translate-x-12 md:-translate-x-16 lg:-translate-x-24">
-                  &amp; CEO
-                </span>
-              </span>
-              <span className="block font-display font-black uppercase text-[38px] sm:text-[68px] md:text-[86px] lg:text-[108px] text-[#1E4E8C] mt-1 sm:mt-2">
-                TECH LEADER
-              </span>
-            </div>
-
-            {/* Layer 2 (Middle): Transparent Cutout Portrait — Only the Person */}
-            <div className="relative z-10 flex justify-center w-full">
-              <img
-                src="/img2-cutout.png"
-                alt="N. Nilupul Dissanayaka — Founder and Group CEO"
-                className="w-[260px] sm:w-[330px] md:w-[370px] lg:w-[410px] h-auto object-contain object-bottom drop-shadow-[0_20px_32px_rgba(11,31,58,0.16)] select-none"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "/img2.png";
-                }}
-              />
-            </div>
-
-            {/* Layer 3 (Front): Subtle Hollow Outline Stroke for Editorial Depth */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-x-0 top-[18%] sm:top-[16%] lg:top-[15%] z-20 text-center leading-[0.94] tracking-[-0.03em]"
-            >
-              <span className="block font-display font-black uppercase text-[42px] sm:text-[74px] md:text-[92px] lg:text-[116px] opacity-0">
-                FOUNDER &amp; CEO
-              </span>
-              <span className="block font-display font-black uppercase text-[38px] sm:text-[68px] md:text-[86px] lg:text-[108px] editorial-stroke-text mt-1 sm:mt-2">
-                TECH LEADER
-              </span>
-            </div>
-
-            {/* Clean Circular Executive Emblem Seated at the Seam */}
-            <div className="relative z-30 -mb-10 mt-0">
-              <div className="w-20 h-20 rounded-full bg-[#0B1F3A] border-4 border-white shadow-xl flex flex-col items-center justify-center text-center">
-                <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#C2A68C]">
-                  EST.
-                </span>
-                <span className="font-display text-sm font-extrabold text-white leading-none mt-0.5">
-                  2022
-                </span>
-                <span className="text-[8px] font-semibold uppercase tracking-[0.14em] text-white/75 mt-0.5">
-                  KANDY
-                </span>
+      <section className="bg-[#F8F5F0] border-b border-[#E6DFD5]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-12 sm:pt-8 sm:pb-14 lg:pt-9 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Executive Identity, Titles, Summary & Animated Stats */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51]">
+                <span className="w-7 h-[1.5px] bg-[#1E4E8C]" />
+                Chairman &amp; Group CEO · Net Lanka Group
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* =====================================================================
-          2. EXECUTIVE INTRO BAND (Deep Navy Blue — Paired Seamlessly Below Hero)
-         ===================================================================== */}
-      <section className="bg-[#0B1F3A] text-white pt-20 pb-20 lg:pt-24 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column: Executive Summary & 3 Key Metrics */}
-            <div className="lg:col-span-7 space-y-7">
               <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C2A68C]">
-                  Executive Profile
-                </p>
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight tracking-tight">
-                  I&apos;M NILUPUL DISSANAYAKA
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#0B1F3A] leading-[1.08] tracking-tight">
+                  N. Nilupul Dissanayaka
                 </h1>
+                <p className="text-base sm:text-lg font-semibold text-[#1E4E8C]">
+                  Chairman &amp; Group CEO, Net Lanka Group (Pvt) Ltd &middot; Founder &amp; CEO, NetIT Technology
+                </p>
               </div>
 
-              <p className="text-base text-white/80 leading-relaxed max-w-2xl">
-                A Sri Lankan software engineer turned entrepreneur, leading{" "}
-                <strong className="text-white font-semibold">NetIT Technology</strong> and{" "}
-                <strong className="text-white font-semibold">
-                  Net Lanka Group (Pvt) Ltd
-                </strong>{" "}
-                from Kandy. Combining engineering discipline from SLIIT, London
-                Metropolitan University, and WSO2 with practical business leadership to
-                build impactful digital platforms and multi-sector enterprises.
+              <p className="text-base text-[#475569] leading-relaxed max-w-2xl">
+                Sri Lankan software engineer and entrepreneur leading a diversified
+                group of over 75 professionals across technology, tourism, creative
+                digital marketing, and corporate business setup from Kandy.
               </p>
 
-              {/* 3 Clean Horizontal Metric Rows */}
-              <div className="space-y-4 pt-2">
-                {EXECUTIVE_METRICS.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="flex items-center gap-4 pb-4 border-b border-white/10 last:border-b-0 last:pb-0"
-                  >
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#C2A68C] shrink-0" />
-                    <span className="font-display text-2xl sm:text-3xl font-extrabold text-white min-w-[78px]">
-                      {metric.value}
-                    </span>
-                    <span className="text-sm sm:text-base text-white/75 font-medium">
-                      {metric.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              {/* Clean Primary & Secondary Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#1E4E8C] text-white text-sm font-semibold hover:bg-white hover:text-[#0B1F3A] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#1E4E8C] text-white text-sm font-semibold hover:bg-[#0B1F3A] transition-colors"
                 >
-                  Full Background &amp; Story
+                  Executive Profile
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[#C2A68C]/50 text-[#EADFD3] text-sm font-semibold hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white border border-[#E6DFD5] text-[#0B1F3A] text-sm font-semibold hover:border-[#1E4E8C] hover:text-[#1E4E8C] transition-colors"
                 >
                   Schedule a Discussion
                 </Link>
               </div>
+
+              {/* Animated Count-Up Executive Metrics Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 mt-4 border-t border-[#E6DFD5]">
+                {HERO_STATS.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] tracking-tight">
+                      <CountUp target={stat.target} suffix={stat.suffix} />
+                    </p>
+                    <p className="text-xs font-medium text-[#475569] mt-1">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Right Column: Executive Desk Portrait (img1.jpg) */}
+            {/* Right Column: Cleanly Framed Executive Portrait (img1.jpg) */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[390px]">
-                <div
-                  aria-hidden="true"
-                  className="absolute -bottom-3 -left-3 w-full h-full rounded-2xl border border-[#C2A68C]/40"
-                />
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#10294B]">
+              <div className="w-full max-w-[430px] rounded-2xl bg-white border border-[#E6DFD5] p-3 shadow-sm">
+                <div className="rounded-xl overflow-hidden bg-white">
                   <img
                     src="/img1.jpg"
-                    alt="N. Nilupul Dissanayaka at his office desk"
+                    alt="N. Nilupul Dissanayaka — Chairman and Group CEO"
                     className="w-full h-[360px] sm:h-[420px] object-cover object-top"
                   />
+                </div>
+                <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold text-[#0B1F3A] truncate">
+                      {PERSONAL_INFO.fullName}
+                    </p>
+                    <p className="text-xs text-[#8C6D51] truncate">
+                      Chairman &amp; Group CEO
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] shrink-0">
+                    <MapPin className="w-3.5 h-3.5 text-[#1E4E8C]" />
+                    Kandy
+                  </span>
                 </div>
               </div>
             </div>
@@ -212,145 +122,236 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          3. VENTURES & LEADERSHIP (Crisp Pure White Section)
+          2. OUR COMPANIES — OUR PORTFOLIO OF INDUSTRY LEADERS (Crisp White)
          ===================================================================== */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-20 lg:py-24 bg-white border-b border-[#E6DFD5]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9C7D60] mb-3">
-                Leadership Portfolio
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-2.5">
+                Business Ventures
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1F3A] tracking-tight">
-                Companies &amp; Ventures Led
+                Companies Under My Leadership
               </h2>
+              <p className="mt-3 text-base text-[#475569]">
+                Specialized companies and divisions under Net Lanka Group delivering
+                technology, tourism, digital marketing, and corporate setup across Sri Lanka.
+              </p>
             </div>
             <Link
-              to="/about"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+              to="/services"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors shrink-0"
             >
-              View Complete Career Timeline
-              <ArrowUpRight className="w-4 h-4" />
+              View All Services
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Official Company Logo Cards — Each Links Directly to Its Dedicated Detail Page */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SERVICES_LIST.map((service) => (
+              <Link
+                key={service.slug}
+                to={`/services/${service.slug}`}
+                className="group rounded-2xl bg-white border border-[#E6DFD5] p-6 hover:border-[#1E4E8C]/60 transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  {/* Clean Official Company Logo Stage */}
+                  <div className="h-28 rounded-xl bg-white border border-[#F0EAE0] flex items-center justify-center p-4 mb-5">
+                    <img
+                      src={service.logo}
+                      alt={`${service.companyName} official logo`}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF4FA] text-[#1E4E8C] text-[11px] font-semibold mb-2.5">
+                    {service.category}
+                  </span>
+
+                  <h3 className="font-display text-lg font-bold text-[#0B1F3A] group-hover:text-[#1E4E8C] transition-colors mb-2">
+                    {service.companyName}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed mb-5">
+                    {service.tagline}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#F8F5F0] flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#1E4E8C] group-hover:text-[#0B1F3A] transition-colors inline-flex items-center gap-1.5">
+                    View Company &amp; Services
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          3. FOUNDER'S VISION & EXECUTIVE PROFILE (Deep Navy Blue)
+         ===================================================================== */}
+      <section className="py-20 lg:py-24 bg-[#0B1F3A] text-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left Column: Clean Studio Portrait (img2.png) */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-start">
+              <div className="w-full max-w-[390px] rounded-2xl bg-white/10 border border-white/15 p-3 shadow-sm">
+                <div className="rounded-xl overflow-hidden bg-[#10294B]">
+                  <img
+                    src="/img2.png"
+                    alt="N. Nilupul Dissanayaka — Studio Portrait"
+                    className="w-full h-[380px] sm:h-[420px] object-cover object-top"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Official Founder's Vision & Leadership Pillars */}
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C2A68C] mb-2.5">
+                  Founder&apos;s Vision
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight">
+                  Driven by Vision. Powered by Excellence.
+                </h2>
+              </div>
+
+              {/* Official Net Lanka Group Founder's Vision Quote */}
+              <blockquote className="rounded-xl bg-white/[0.08] border-l-4 border-[#C2A68C] p-6 space-y-4">
+                <p className="text-base sm:text-lg text-white font-medium leading-relaxed">
+                  &ldquo;{PERSONAL_INFO.founderVision}&rdquo;
+                </p>
+                <footer className="flex items-center gap-3.5 pt-2 border-t border-white/15">
+                  <img
+                    src="/netlankagroup.png"
+                    alt="Net Lanka Group Logo"
+                    className="w-11 h-11 rounded-lg bg-white border border-white/20 object-contain p-1 shrink-0"
+                  />
+                  <div>
+                    <p className="font-display text-sm font-bold text-white">
+                      &ndash; Nilupul Dissanayaka
+                    </p>
+                    <p className="text-xs font-medium text-[#EADFD3]">
+                      Chairman &amp; Group CEO &middot; Net Lanka Group
+                    </p>
+                  </div>
+                </footer>
+              </blockquote>
+
+              {/* 3 Clean Leadership Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                {LEADERSHIP_PILLARS.map((pillar, idx) => (
+                  <div
+                    key={pillar.title}
+                    className="rounded-xl bg-white/[0.06] border border-white/12 p-5"
+                  >
+                    <span className="font-display text-xs font-extrabold text-[#C2A68C]">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="font-display text-sm font-bold text-white mt-2 mb-1.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs text-white/75 leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#EADFD3] hover:text-white transition-colors"
+                >
+                  Read Full Biography &amp; Career Timeline
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. FLAGSHIP ORGANIZATIONS LED (Crisp Pure White)
+         ===================================================================== */}
+      <section className="py-20 lg:py-24 bg-white border-b border-[#E6DFD5]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mb-8 sm:mb-12">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-2 sm:mb-2.5">
+              Leadership Portfolio
+            </p>
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0B1F3A] tracking-tight">
+              Flagship Companies Founded
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {VENTURES.map((venture) => (
               <article
                 key={venture.name}
-                className="rounded-2xl bg-white border border-[#EADFD3] p-8 sm:p-9 shadow-[0_6px_28px_rgba(11,31,58,0.04)] hover:border-[#1E4E8C]/40 transition-all flex flex-col justify-between"
+                className="rounded-2xl bg-white border border-[#E6DFD5] p-5 sm:p-8 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4 mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center">
-                      <Building2 className="w-5 h-5" />
+                  <div className="flex items-center sm:items-start justify-between gap-2.5 sm:gap-4 mb-4 sm:mb-5">
+                    <div className="h-11 sm:h-14 px-2.5 sm:px-3 rounded-lg sm:rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0">
+                      <img
+                        src={venture.logo}
+                        alt={`${venture.name} logo`}
+                        className="h-8 sm:h-11 w-auto object-contain"
+                      />
                     </div>
-                    <span className="px-3.5 py-1.5 rounded-full bg-[#F7F2EC] text-[#9C7D60] text-xs font-semibold">
+                    <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#F8F5F0] text-[#8C6D51] text-[10px] sm:text-xs font-semibold whitespace-nowrap">
                       Est. {venture.established}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-2xl font-bold text-[#0B1F3A]">
+                  <h3 className="font-display text-lg sm:text-2xl font-bold text-[#0B1F3A] leading-snug">
                     {venture.name}
                   </h3>
-                  <p className="text-sm font-semibold text-[#1E4E8C] mt-1 mb-4">
+                  <p className="text-xs sm:text-sm font-semibold text-[#1E4E8C] mt-1 mb-3 sm:mb-4">
                     {venture.role}
                   </p>
-                  <p className="text-sm sm:text-[15px] text-[#42546E] leading-relaxed mb-6">
+                  <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed mb-6">
                     {venture.summary}
                   </p>
                 </div>
 
-                <div className="pt-5 border-t border-[#F7F2EC] flex flex-wrap items-center justify-between gap-4">
+                <div className="pt-5 border-t border-[#F8F5F0] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap gap-2">
                     {venture.highlights.map((item) => (
                       <span
                         key={item}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F7F2EC] text-[#0B1F3A] text-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F8F5F0] text-[#0B1F3A] text-xs font-medium"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#1E4E8C]" />
                         {item}
                       </span>
                     ))}
                   </div>
-                  <a
-                    href={venture.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
-                  >
-                    Website
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          4. HIGHLIGHTED SERVICES PREVIEW (Soft Pastel Light Brown Surface)
-         ===================================================================== */}
-      <section className="py-20 lg:py-28 bg-[#F7F2EC] border-y border-[#EADFD3]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9C7D60] mb-3">
-                Core Capabilities
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1F3A] tracking-tight">
-                How We Help Businesses Grow
-              </h2>
-              <p className="mt-3 text-base text-[#42546E]">
-                Focused technology, design, and business solutions delivered with
-                engineering precision.
-              </p>
-            </div>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0B1F3A] text-white text-sm font-semibold hover:bg-[#1E4E8C] transition-colors self-start md:self-auto"
-            >
-              Explore All Services
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {FEATURED_SERVICES.map(({ id, number, title, description, deliverables, Icon }) => (
-              <article
-                key={id}
-                className="rounded-2xl bg-white border border-[#EADFD3] p-8 shadow-sm hover:shadow-md hover:border-[#1E4E8C]/40 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="font-display text-2xl font-extrabold text-[#EADFD3]">
-                      {number}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display text-xl font-bold text-[#0B1F3A] mb-3">
-                    {title}
-                  </h3>
-                  <p className="text-sm text-[#42546E] leading-relaxed mb-6">
-                    {description}
-                  </p>
-                </div>
-
-                <ul className="space-y-2.5 pt-5 border-t border-[#F7F2EC]">
-                  {deliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B1F3A]"
+                  <div className="flex items-center gap-4">
+                    <Link
+                      to={`/services/${venture.linkedSlug}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1E4E8C] shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                      Details
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <a
+                      href={venture.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+                    >
+                      Website
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -358,39 +359,40 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          5. EXECUTIVE CALL-TO-ACTION BAND (Crisp White with Navy Card)
+          5. EXECUTIVE CALL-TO-ACTION BAND (Light Pastel Brown with Navy Card)
          ===================================================================== */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section className="py-20 lg:py-24 bg-[#F8F5F0]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="rounded-3xl bg-[#0B1F3A] text-white px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="rounded-2xl bg-[#0B1F3A] text-white px-7 py-12 sm:px-14 sm:py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C2A68C]">
                 Direct Consultation
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
-                Ready to Discuss Your Next Venture or Digital Platform?
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Ready to Discuss a Project or Partnership?
               </h2>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Connect directly with N. Nilupul Dissanayaka for web &amp; software
-                development, tourism solutions, or business partnerships in Sri Lanka.
+                Connect directly with N. Nilupul Dissanayaka and the Net Lanka
+                Group team in Kandy for technology, tourism, creative marketing,
+                or business registration inquiries.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3.5 w-full lg:w-auto shrink-0">
+            <div className="flex flex-wrap sm:flex-nowrap sm:flex-row gap-2.5 sm:gap-3.5 w-full lg:w-auto shrink-0">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#1E4E8C] text-white text-sm font-semibold hover:bg-white hover:text-[#0B1F3A] transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-2.5 sm:px-7 sm:py-3.5 rounded-lg bg-white text-[#0B1F3A] text-xs sm:text-sm font-bold hover:bg-[#EEF4FA] transition-colors whitespace-nowrap"
               >
-                Contact Me
-                <ArrowRight className="w-4 h-4" />
+                Contact Office
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </Link>
               <a
                 href={PERSONAL_INFO.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-[#25D366] hover:border-[#25D366] transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-2.5 sm:px-7 sm:py-3.5 rounded-lg bg-[#1E4E8C] text-white text-xs sm:text-sm font-semibold hover:bg-[#25D366] transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 WhatsApp Direct
               </a>
             </div>

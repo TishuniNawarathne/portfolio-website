@@ -1,20 +1,23 @@
 /* ==========================================================================
    Portfolio Data — N. Nilupul Dissanayaka
-   Centralized content configuration for Home, About, Services, and Contact.
+   Centralized configuration aligned with netlankagroup.com, netittechnology.com,
+   and the official company logos stored in /public.
    ========================================================================== */
 
 export const PERSONAL_INFO = {
   shortName: "Nilupul Dissanayaka",
   fullName: "N. Nilupul Kavinda Dissanayaka",
-  headlineRole: "Tech Entrepreneur & Group CEO",
-  subHeadline:
-    "Founder, Owner & CEO of NetIT Technology and Founder, Chairman & Group CEO of Net Lanka Group (Pvt) Ltd — building purposeful digital solutions and multi-sector ventures from Kandy, Sri Lanka.",
-  tagline: "Beyond ideas, into scalable digital reality.",
-  location: "Kandy, Central Province, Sri Lanka",
-  officeAddress: "No. 349, 2nd Floor, Kandy Road, Kandy 20000, Sri Lanka",
+  headlineRole: "Chairman & Group CEO",
+  location: "Kandy, Sri Lanka",
+  officeAddress: "No. 349, 2nd Floor, Kandy Road, Ampitiya, Kandy 20000, Sri Lanka",
   phoneDisplay: "+94 71 532 5512",
   phoneRaw: "94715325512",
-  email: "info@netittechnology.com",
+  groupPhoneDisplay: "+94 77 541 3010",
+  groupPhoneRaw: "94775413010",
+  email: "info@netlankagroup.com",
+  netitEmail: "info@netittechnology.com",
+  founderVision:
+    "To build a trusted business ecosystem that connects technology, innovation, and opportunity—creating long-term success for businesses and communities across Sri Lanka.",
   hours: [
     { days: "Monday – Saturday", time: "8:30 AM – 5:00 PM" },
     { days: "Sunday", time: "8:30 AM – 1:30 PM" },
@@ -23,196 +26,279 @@ export const PERSONAL_INFO = {
     linkedin: "https://lk.linkedin.com/in/nilupul-dissanayaka-2334653a3",
     facebook: "https://www.facebook.com/nilupul.kavinda.dissanayaka/",
     netitWebsite: "https://netittechnology.com/",
-    netLankaWebsite: "https://netlankagroup.com/founder-nilupul-dissanayaka/",
+    netLankaWebsite: "https://netlankagroup.com/",
+    netLankaFounder: "https://netlankagroup.com/founder-nilupul-dissanayaka/",
+    netLankaTravels: "https://netlankatravels.com/",
     whatsapp:
       "https://wa.me/94715325512?text=Hello%20Nilupul%2C%20I%20visited%20your%20portfolio%20website%20and%20would%20like%20to%20connect.",
   },
 };
 
+/* Animated Hero Count-Up Metrics */
 export const HERO_STATS = [
-  { value: "4+", label: "Years Building Ventures" },
-  { value: "3+", label: "Companies & Brands Led" },
-  { value: "100+", label: "Digital Solutions Delivered" },
-  { value: "Kandy", label: "Headquartered in Sri Lanka" },
+  { target: 4, suffix: "+", label: "Years of Leadership" },
+  { target: 5, suffix: "+", label: "Companies & Brands" },
+  { target: 75, suffix: "+", label: "Group Professionals" },
+  { target: 100, suffix: "+", label: "Projects Delivered" },
 ];
 
+/* Core leadership values displayed on Home and About */
 export const LEADERSHIP_PILLARS = [
   {
     title: "Purposeful Innovation",
     description:
-      "Crafting technology that simplifies operations, connects people, and unlocks real commercial growth.",
+      "Building practical technology and business systems that simplify operations and unlock measurable growth.",
   },
   {
-    title: "Engineering Rigor",
+    title: "Engineering Discipline",
     description:
-      "Grounded in software engineering discipline from SLIIT, London Metropolitan University, and WSO2.",
+      "Grounded in formal software engineering education from SLIIT, London Metropolitan University, and WSO2.",
   },
   {
-    title: "Client-First Strategy",
+    title: "Long-Term Partnerships",
     description:
-      "Partnering closely with founders, enterprises, and hospitality leaders from discovery to long-term scale.",
+      "Delivering reliable value to entrepreneurs, corporate teams, and communities across Sri Lanka.",
   },
 ];
 
+/* Parent & Flagship Companies for About and Overview */
 export const VENTURES = [
   {
-    name: "NetIT Technology",
-    role: "Founder, Owner & CEO",
-    established: "December 2022",
-    location: "No. 349, 2nd Floor, Kandy Road, Kandy",
-    website: "https://netittechnology.com/",
-    summary:
-      "A Kandy-based software engineering, web design, and digital solutions company helping businesses build modern web applications, e-commerce platforms, tourism portals, and intuitive user experiences.",
-    highlights: ["React, WordPress & Laravel", "E-Commerce & Tourism Web", "UI/UX Design & SEO"],
-  },
-  {
     name: "Net Lanka Group (Pvt) Ltd",
+    brandKey: "netlanka",
+    logo: "/netlankagroup.png",
     role: "Founder, Chairman & Group CEO",
     established: "January 2024",
-    location: "Kandy, Sri Lanka",
     website: "https://netlankagroup.com/",
+    linkedSlug: "business-registration-development",
     summary:
-      "A diversified Sri Lankan parent conglomerate uniting technology services, digital marketing (Net Media Hub), tourism and hospitality (Net Lanka Travels), and business registration consulting.",
-    highlights: ["Multi-Sector Conglomerate", "Net Lanka Travels", "Business Development"],
+      "A diversified Sri Lankan business conglomerate driven by vision and powered by excellence — uniting technology, tourism & hospitality, digital marketing, and business registration services.",
+    highlights: [
+      "Multi-Sector Conglomerate",
+      "75+ Group Professionals",
+      "Headquartered in Kandy",
+    ],
+  },
+  {
+    name: "NetIT Technology",
+    brandKey: "netit",
+    logo: "/netitlogoo.webp",
+    role: "Founder, Owner & CEO",
+    established: "December 2022",
+    website: "https://netittechnology.com/",
+    linkedSlug: "netit-technology",
+    summary:
+      "A Kandy-based software engineering, web development, and digital solutions company delivering custom web applications, e-commerce platforms, mobile apps, UI/UX design, and IT support.",
+    highlights: [
+      "Web & Software Engineering",
+      "E-Commerce & Mobile Apps",
+      "UI/UX & IT Support",
+    ],
   },
 ];
 
+/* Category tabs for the Services & Companies Directory */
+export const SERVICE_CATEGORIES = [
+  "All",
+  "Technology",
+  "Tourism",
+  "Marketing",
+  "Business",
+];
+
+/* Official Portfolio of Companies & Services — powers Home, Navbar hover, /services, and /services/:slug */
+export const SERVICES_LIST = [
+  {
+    id: "netit-technology",
+    slug: "netit-technology",
+    category: "Technology",
+    companyName: "NetIT Technology",
+    brandKey: "netit",
+    logo: "/netitlogoo.webp",
+    title: "Technology & Software Solutions",
+    shortTitle: "NetIT Technology",
+    tagline: "Modern web development, custom software systems, mobile apps, and IT support.",
+    description:
+      "Full-service software engineering, corporate websites, e-commerce platforms, UI/UX design, and dependable technical support for businesses across Sri Lanka and overseas.",
+    longDescription:
+      "Founded by N. Nilupul Dissanayaka in December 2022, NetIT Technology serves as the flagship technology arm of the group. We engineer responsive corporate websites, React and Laravel web applications, e-commerce stores, mobile applications, and reliable IT & network systems built for speed, security, and long-term scale.",
+    deliverables: [
+      "Corporate Websites & Custom Web Applications",
+      "E-Commerce Stores & Payment Gateways",
+      "Mobile App Development & UI/UX Design",
+      "IT Infrastructure, Networking & Technical Support",
+    ],
+    idealFor: [
+      "Companies establishing a modern, high-trust digital presence",
+      "Organizations automating manual operations with custom software",
+      "Retail and hospitality brands launching online booking or e-commerce",
+    ],
+    timeline: "2 – 8 Weeks",
+    website: "https://netittechnology.com/",
+  },
+  {
+    id: "net-lanka-travels",
+    slug: "net-lanka-travels",
+    category: "Tourism",
+    companyName: "Net Lanka Travels",
+    brandKey: "travels",
+    logo: "/netlankatravels.webp",
+    title: "Tourism & Hospitality Solutions",
+    shortTitle: "Net Lanka Travels",
+    tagline: "Trusted Sri Lanka round tours, private transport, and accommodation coordination.",
+    description:
+      "Curated Sri Lanka holiday packages, private chauffeur-driven tours, airport transfers, and vetted accommodation solutions designed for effortless travel.",
+    longDescription:
+      "Net Lanka Travels is the dedicated tourism and hospitality division of Net Lanka Group (Pvt) Ltd. Combining deep local expertise with dependable service standards, we coordinate customized round tours, day excursions, airport transfers, and hotel stays for international tourists and corporate guests exploring Sri Lanka.",
+    deliverables: [
+      "Custom Sri Lanka Round Tours & Day Trips",
+      "Airport Transfers & Private Tourist Transport",
+      "Trusted Hotel, Villa & Resort Coordination",
+      "Corporate & Group Travel Logistics",
+    ],
+    idealFor: [
+      "International travelers seeking safe, curated Sri Lanka itineraries",
+      "Corporate groups requiring dependable island-wide transport",
+      "Travelers looking for transparent, all-in-one holiday planning",
+    ],
+    timeline: "Custom Itineraries",
+    website: "https://netlankatravels.com/",
+  },
+  {
+    id: "net-media-hub",
+    slug: "net-media-hub",
+    category: "Marketing",
+    companyName: "Net Media Hub",
+    brandKey: "media",
+    logo: "/netmedialogo.webp",
+    title: "Creative Digital Marketing & Media",
+    shortTitle: "Net Media Hub",
+    tagline: "Creative marketing. Real results. Strategic brand visibility and social growth.",
+    description:
+      "Result-driven social media management, SEO, content production, paid advertising, and visual branding crafted to expand reach and generate qualified leads.",
+    longDescription:
+      "Net Media Hub is the creative digital marketing arm under Net Lanka Group. Guided by the principle 'Creative Marketing. Real Results.', our team manages end-to-end social media channels, brand identity systems, search engine optimization, and targeted digital campaigns that turn audience attention into measurable revenue.",
+    deliverables: [
+      "Social Media Management & Creative Production",
+      "Search Engine Optimization (SEO) & Paid Ads",
+      "Brand Identity, Graphic Design & Copywriting",
+      "Monthly Growth Reporting & Campaign Strategy",
+    ],
+    idealFor: [
+      "Growing brands seeking consistent, professional social media presence",
+      "Businesses scaling qualified leads via Google and Meta campaigns",
+      "New ventures establishing a strong corporate identity from launch",
+    ],
+    timeline: "Monthly Retainer / Campaign",
+    website: "https://netlankagroup.com/",
+  },
+  {
+    id: "business-registration-development",
+    slug: "business-registration-development",
+    category: "Business",
+    companyName: "Net Lanka Group (Pvt) Ltd",
+    brandKey: "netlanka",
+    logo: "/netlankagroup.png",
+    title: "Business Registration & Corporate Setup",
+    shortTitle: "Business Registration",
+    tagline: "Legal, efficient company registration and strategic advisory for Sri Lankan entrepreneurs.",
+    description:
+      "End-to-end Private Limited (Pvt Ltd) and sole proprietorship registration, corporate documentation, and startup launch guidance directly through Net Lanka Group.",
+    longDescription:
+      "Starting a business in Sri Lanka should be clear and stress-free. Net Lanka Group's corporate advisory division guides entrepreneurs through company name approval, legal registration, documentation, and initial digital setup — helping founders establish compliant businesses and focus on commercial growth.",
+    deliverables: [
+      "Private Limited (Pvt Ltd) Company Registration",
+      "Sole Proprietorship & Partnership Registration",
+      "Company Name Approval & Documentation Support",
+      "Startup Launch & Business Development Advisory",
+    ],
+    idealFor: [
+      "Entrepreneurs registering a new business legally in Sri Lanka",
+      "Growing agencies transitioning into Private Limited companies",
+      "Founders wanting one trusted partner for registration and digital launch",
+    ],
+    timeline: "1 – 3 Weeks",
+    website: "https://netlankagroup.com/",
+  },
+];
+
+/* Career history displayed on the About page */
 export const CAREER_TIMELINE = [
   {
     period: "Jan 2024 – Present",
     title: "Founder, Chairman & Group CEO",
-    organization: "Net Lanka Group (Pvt) Ltd & Net Lanka Travels",
-    type: "leadership",
+    organization: "Net Lanka Group (Pvt) Ltd",
     description:
-      "Steering group strategy across IT services, digital marketing, tourism & hospitality, and enterprise business registration.",
+      "Leading a diversified Sri Lankan business group of 75+ professionals spanning technology (NetIT Technology), tourism (Net Lanka Travels), digital marketing (Net Media Hub), and business registration.",
   },
   {
     period: "Dec 2022 – Present",
     title: "Founder, Owner & CEO",
     organization: "NetIT Technology — Kandy, Sri Lanka",
-    type: "leadership",
     description:
-      "Founded and scaled a full-service web development, mobile app, UI/UX, and digital transformation agency serving local and international clients.",
+      "Founded and scaled a software engineering, web development, mobile app, and digital solutions company serving local and international clients.",
   },
   {
     period: "Prior Experience",
     title: "Web Application Developer",
     organization: "Envoy Media Group",
-    type: "experience",
     description:
-      "Engineered responsive, production-grade web applications and interactive digital products with modern frontend and backend workflows.",
+      "Engineered responsive, production-grade web applications and interactive digital platforms using modern frontend and backend workflows.",
   },
   {
     period: "Industry Training",
     title: "Software Engineering Intern",
     organization: "WSO2",
-    type: "experience",
     description:
-      "Gained enterprise software engineering exposure and best practices at one of Sri Lanka's leading global open-source technology companies.",
+      "Gained enterprise software engineering exposure and industry best practices at Sri Lanka's leading global open-source technology company.",
   },
 ];
 
+/* Academic qualifications displayed on the About page */
 export const EDUCATION_HISTORY = [
   {
     degree: "BEng (Hons) in Software Engineering",
     institution: "London Metropolitan University",
-    detail: "Honours degree focused on software architecture, engineering principles, and full-stack systems.",
+    detail:
+      "Honours degree focused on software architecture, engineering principles, and full-stack development.",
   },
   {
     degree: "Software Engineering Studies",
     institution: "Faculty of Computing — SLIIT",
-    detail: "Strong academic foundation in computing, algorithms, web technologies, and software project delivery.",
+    detail:
+      "Core academic foundation in computing, algorithms, web technologies, and software engineering delivery.",
   },
   {
     degree: "Secondary Education",
     institution: "Nugawela Central College, Kandy",
-    detail: "Completed secondary schooling in Kandy, Central Province, building early leadership and analytical skills.",
+    detail: "Completed secondary schooling in Kandy, Central Province.",
   },
 ];
 
-export const SERVICES_LIST = [
-  {
-    id: "web-dev",
-    category: "Technology & Web",
-    title: "Custom Web Design & Development",
-    description:
-      "High-performance, responsive websites and web applications built with React, WordPress, and Laravel — engineered for speed, clarity, and conversion.",
-    deliverables: ["Corporate & Portfolio Websites", "React & Laravel Web Apps", "Speed & Mobile Optimization"],
-    iconName: "Globe",
-  },
-  {
-    id: "ecommerce-tourism",
-    category: "Technology & Web",
-    title: "E-Commerce & Tourism Solutions",
-    description:
-      "End-to-end online stores and specialized hospitality/tourism booking platforms with secure payment gateways and seamless customer checkout flows.",
-    deliverables: ["Online Storefronts & Catalogs", "Tourism & Hotel Portals", "Payment Gateway Integration"],
-    iconName: "ShoppingBag",
-  },
-  {
-    id: "mobile-apps",
-    category: "Technology & Web",
-    title: "Mobile App Development",
-    description:
-      "Intuitive, reliable mobile applications tailored around everyday user experience and smooth cross-device performance for growing businesses.",
-    deliverables: ["Cross-Platform Mobile Apps", "API & Cloud Integration", "App Store Readiness"],
-    iconName: "Smartphone",
-  },
-  {
-    id: "ui-ux",
-    category: "Technology & Web",
-    title: "UI/UX Design & Brand Identity",
-    description:
-      "Clean wireframes, interactive prototypes, visual identities, and brand systems that make products effortless to use and memorable to trust.",
-    deliverables: ["UI/UX Wireframes & Prototypes", "Logo & Visual Guidelines", "Design Systems"],
-    iconName: "Palette",
-  },
-  {
-    id: "custom-software",
-    category: "Group & Business",
-    title: "Custom Software & IT Consulting",
-    description:
-      "Tailor-made business software, technical infrastructure advisory, hosting, and ongoing maintenance designed around your unique operational workflow.",
-    deliverables: ["Workflow Automation Systems", "IT Infrastructure Support", "Hosting & Maintenance"],
-    iconName: "Cpu",
-  },
-  {
-    id: "growth-registration",
-    category: "Group & Business",
-    title: "Digital Marketing, SEO & Business Setup",
-    description:
-      "Strategic SEO, social media growth, and practical business registration guidance through Net Lanka Group to help entrepreneurs launch with confidence.",
-    deliverables: ["SEO & Digital Campaigns", "Social Media Management", "Business Registration Guidance"],
-    iconName: "TrendingUp",
-  },
-];
-
+/* Structured 4-stage delivery methodology */
 export const WORK_PROCESS = [
   {
     step: "01",
     title: "Understand",
-    description: "Deep-dive into your business goals, audience, and operational challenges.",
+    description:
+      "Align clearly on your business goals, audience, and operational needs.",
   },
   {
     step: "02",
-    title: "Design",
-    description: "Craft clear, purposeful interfaces and scalable technical architecture.",
+    title: "Plan",
+    description:
+      "Define a transparent roadmap, scope, and clean solution architecture.",
   },
   {
     step: "03",
-    title: "Build",
-    description: "Develop clean, tested, mobile-responsive solutions with care and precision.",
+    title: "Deliver",
+    description:
+      "Execute with engineering discipline, clean design, and full mobile responsiveness.",
   },
   {
     step: "04",
-    title: "Evolve",
-    description: "Launch smoothly and continuously optimize as your business grows.",
+    title: "Support",
+    description:
+      "Launch smoothly and provide dependable ongoing support as your business grows.",
   },
-];
-
-export const NAV_LINKS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "services", label: "Services" },
-  { id: "contact", label: "Contact" },
 ];

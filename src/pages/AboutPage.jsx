@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import {
-  Building2,
   Briefcase,
   GraduationCap,
   CheckCircle2,
@@ -9,145 +8,270 @@ import {
   Code2,
   Users,
   ArrowRight,
+  MapPin,
+  Building2,
+  Award,
+  BookOpen,
 } from "lucide-react";
 import {
   PERSONAL_INFO,
   LEADERSHIP_PILLARS,
   VENTURES,
+  SERVICES_LIST,
   CAREER_TIMELINE,
   EDUCATION_HISTORY,
 } from "../data/portfolioData";
 
+/* Icons mapped to the three executive leadership pillars */
 const PILLAR_ICONS = [Compass, Code2, Users];
+
+/* Visual metadata for each academic credential tier */
+const EDUCATION_META = [
+  { label: "Honours Degree", Icon: Award },
+  { label: "University Studies", Icon: GraduationCap },
+  { label: "Secondary Education", Icon: BookOpen },
+];
+
+/* Complete portfolio of companies founded and led under N. Nilupul Dissanayaka */
+const SUBSIDIARY_COMPANIES = [
+  {
+    name: "Net Lanka Travels",
+    logo: "/netlankatravels.webp",
+    badge: "Tourism & Hospitality",
+    role: "Chairman & Group CEO · Net Lanka Group Subsidiary",
+    website: PERSONAL_INFO.socials.netLankaTravels,
+    linkedSlug: "net-lanka-travels",
+    summary:
+      SERVICES_LIST.find((s) => s.slug === "net-lanka-travels")?.description ||
+      "Curated Sri Lanka holiday packages, private chauffeur-driven tours, airport transfers, and vetted accommodation solutions.",
+    highlights: [
+      "Sri Lanka Round Tours",
+      "Private Tourist Transport",
+      "Hotel & Villa Coordination",
+    ],
+  },
+  {
+    name: "Net Media Hub",
+    logo: "/netmedialogo.webp",
+    badge: "Creative & Digital Media",
+    role: "Chairman & Group CEO · Net Lanka Group Subsidiary",
+    website: PERSONAL_INFO.socials.netLankaWebsite,
+    linkedSlug: "net-media-hub",
+    summary:
+      SERVICES_LIST.find((s) => s.slug === "net-media-hub")?.description ||
+      "Result-driven social media management, SEO, content production, paid advertising, and visual branding for growing businesses.",
+    highlights: [
+      "Social Media & Content",
+      "SEO & Paid Campaigns",
+      "Corporate Brand Identity",
+    ],
+  },
+];
+
+/* Unified 4-company leadership roster combining flagship ventures and subsidiaries */
+const LEADERSHIP_COMPANIES = [
+  ...VENTURES.map((venture) => ({
+    ...venture,
+    badge: `Est. ${venture.established}`,
+  })),
+  ...SUBSIDIARY_COMPANIES,
+];
 
 /**
  * AboutPage Component
- * Dedicated background & biography page detailing N. Nilupul Dissanayaka's
- * personal story, leadership philosophy, companies led, career timeline,
- * and academic credentials.
+ * Complete executive biography, company portfolio, career timeline,
+ * and academic credentials for N. Nilupul Dissanayaka.
+ *
+ * Sections:
+ * 1. Executive Page Header — Positioning statement and key profile highlights.
+ * 2. Executive Biography — Framed portrait (/img1.jpg), narrative, Founder's Vision, and pillars.
+ * 3. Companies Founded & Led — Complete 4-company portfolio with official logos.
+ * 4. Career Journey — Dedicated executive timeline from enterprise engineering to CEO.
+ * 5. Education & Qualifications — Dedicated academic credentials and closing CTA.
  */
 export default function AboutPage() {
   return (
     <div>
       {/* =====================================================================
-          1. PAGE HEADER BANNER (Soft Pastel Light Brown)
+          1. EXECUTIVE PAGE HEADER (Soft Pastel Sand)
          ===================================================================== */}
-      <section className="bg-[#F7F2EC] border-b border-[#EADFD3] py-16 lg:py-20">
+      <section className="bg-[#F8F5F0] border-b border-[#E6DFD5] py-7 sm:py-9 lg:py-11">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9C7D60] mb-3">
-              About &amp; Background
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1F3A] tracking-tight leading-tight">
+            <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-2">
+              <span className="w-6 sm:w-7 h-[1.5px] bg-[#1E4E8C]" />
+              Executive Biography
+            </div>
+
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1F3A] tracking-tight leading-[1.15]">
               Engineering Discipline Meets Entrepreneurial Leadership
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#42546E] leading-relaxed">
-              The story, academic foundation, and business ventures of{" "}
-              <strong className="text-[#0B1F3A]">{PERSONAL_INFO.fullName}</strong> —
-              building modern technology and multi-sector enterprises from Kandy, Sri
-              Lanka.
+
+            <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+              The biography, multi-sector enterprises, career milestones, and
+              academic foundation of{" "}
+              <strong className="text-[#0B1F3A] font-semibold">
+                {PERSONAL_INFO.fullName}
+              </strong>{" "}
+              — building modern technology and diversified businesses from Kandy,
+              Sri Lanka.
             </p>
+
+            {/* Compact Executive Key Facts Strip */}
+            <div className="mt-4 pt-3.5 border-t border-[#E6DFD5] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#475569]">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#0B1F3A]">
+                <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1E4E8C]" />
+                {PERSONAL_INFO.headlineRole}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#0B1F3A]">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1E4E8C]" />
+                {PERSONAL_INFO.location}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#0B1F3A]">
+                <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1E4E8C]" />
+                BEng (Hons) Software Engineering
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          2. EXECUTIVE BIOGRAPHY & LEADERSHIP PILLARS (Crisp White)
+          2. EXECUTIVE BIOGRAPHY, VISION & LEADERSHIP PILLARS (Crisp Pure White)
          ===================================================================== */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section className="py-14 sm:py-16 lg:py-24 bg-white border-b border-[#E6DFD5]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Portrait Column */}
-            <div className="lg:col-span-5">
-              <div className="relative max-w-[420px] mx-auto lg:mx-0">
-                <div
-                  aria-hidden="true"
-                  className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl bg-[#EADFD3]"
-                />
-                <div className="relative rounded-2xl overflow-hidden bg-white border border-[#EADFD3] shadow-lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            {/* Left Column: Framed Executive Portrait (img1.jpg) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <div className="max-w-[400px] mx-auto lg:mx-0 rounded-2xl bg-[#F8F5F0] border border-[#E6DFD5] p-3 shadow-sm">
+                <div className="rounded-xl overflow-hidden bg-white">
                   <img
                     src="/img1.jpg"
                     alt="N. Nilupul Dissanayaka — Executive Portrait"
-                    className="w-full h-[380px] sm:h-[430px] object-cover object-top"
+                    className="w-full h-[320px] sm:h-[420px] object-cover object-top"
                   />
-                  <div className="bg-[#0B1F3A] text-white px-6 py-5">
-                    <p className="font-display text-base font-bold">
+                </div>
+                <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
+                  <div className="min-w-0">
+                    <p className="font-display text-sm sm:text-base font-bold text-[#0B1F3A] truncate">
                       {PERSONAL_INFO.fullName}
                     </p>
-                    <p className="text-xs text-[#C2A68C] mt-0.5">
-                      Founder &amp; CEO · NetIT Technology &amp; Net Lanka Group
+                    <p className="text-[11px] sm:text-xs text-[#8C6D51] mt-0.5 truncate">
+                      Chairman &amp; Group CEO &middot; Net Lanka Group
                     </p>
                   </div>
+                  <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-[#1E4E8C] shrink-0">
+                    <MapPin className="w-3.5 h-3.5 text-[#1E4E8C]" />
+                    Kandy
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Biography Narrative & Quote Column */}
+            {/* Right Column: Executive Biography, Founder's Vision & Leadership Pillars */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-4 text-[#42546E] text-base leading-relaxed">
+              <div>
+                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-2">
+                  Biography
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] tracking-tight">
+                  From Software Engineering to Group Leadership
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-[#475569] text-sm sm:text-base leading-relaxed">
                 <p>
                   <strong className="text-[#0B1F3A] font-semibold">
                     N. Nilupul Kavinda Dissanayaka
                   </strong>{" "}
-                  is a Sri Lankan entrepreneur, software engineer, and corporate leader
-                  based in Kandy. He serves as the{" "}
-                  <strong className="text-[#0B1F3A]">Founder, Owner &amp; CEO</strong> of{" "}
-                  <strong className="text-[#1E4E8C]">NetIT Technology</strong>{" "}
+                  is a Sri Lankan entrepreneur, software engineer, and corporate
+                  leader based in Kandy. He serves as the{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    Founder, Owner &amp; CEO
+                  </strong>{" "}
+                  of{" "}
+                  <strong className="text-[#1E4E8C] font-semibold">
+                    NetIT Technology
+                  </strong>{" "}
                   (established December 2022) and the{" "}
-                  <strong className="text-[#0B1F3A]">
+                  <strong className="text-[#0B1F3A] font-semibold">
                     Founder, Chairman &amp; Group CEO
                   </strong>{" "}
                   of{" "}
-                  <strong className="text-[#1E4E8C]">Net Lanka Group (Pvt) Ltd</strong>{" "}
-                  (established January 2024), alongside leading{" "}
-                  <strong className="text-[#0B1F3A]">Net Lanka Travels</strong>.
+                  <strong className="text-[#1E4E8C] font-semibold">
+                    Net Lanka Group (Pvt) Ltd
+                  </strong>{" "}
+                  (established January 2024), overseeing subsidiaries including{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    Net Lanka Travels
+                  </strong>{" "}
+                  and{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    Net Media Hub
+                  </strong>
+                  .
                 </p>
                 <p>
                   Following his secondary education at{" "}
-                  <strong className="text-[#0B1F3A]">
+                  <strong className="text-[#0B1F3A] font-semibold">
                     Nugawela Central College, Kandy
                   </strong>
-                  , he pursued Software Engineering at the{" "}
-                  <strong className="text-[#0B1F3A]">Faculty of Computing, SLIIT</strong>{" "}
+                  , he studied Software Engineering at the{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    Faculty of Computing, SLIIT
+                  </strong>{" "}
                   and earned a{" "}
-                  <strong className="text-[#0B1F3A]">
+                  <strong className="text-[#0B1F3A] font-semibold">
                     BEng (Hons) in Software Engineering
                   </strong>{" "}
                   from London Metropolitan University.
                 </p>
                 <p>
-                  Prior to launching his own companies, he gained valuable industry
-                  experience completing a software engineering internship at{" "}
-                  <strong className="text-[#0B1F3A]">WSO2</strong> and working as a Web
-                  Application Developer at{" "}
-                  <strong className="text-[#0B1F3A]">Envoy Media Group</strong>.
+                  Prior to launching his own companies, he gained enterprise
+                  industry experience completing a software engineering
+                  internship at{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">WSO2</strong>{" "}
+                  and working as a Web Application Developer at{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    Envoy Media Group
+                  </strong>
+                  . Today, he leads a multidisciplinary workforce of over 75
+                  professionals delivering trusted services across Sri Lanka and
+                  international markets.
                 </p>
               </div>
 
-              {/* Executive Quote */}
-              <blockquote className="rounded-xl bg-[#F7F2EC] border-l-4 border-[#1E4E8C] px-6 py-5">
-                <p className="text-base sm:text-lg font-semibold text-[#0B1F3A] leading-relaxed">
-                  &ldquo;Technology should make business simpler, smarter, help people
-                  connect, and open doors to meaningful opportunities.&rdquo;
+              {/* Official Founder's Vision Statement */}
+              <blockquote className="rounded-xl bg-[#F8F5F0] border border-[#E6DFD5] border-l-4 border-l-[#1E4E8C] px-5 py-4 sm:px-6 sm:py-5 space-y-2.5">
+                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D51]">
+                  Founder&apos;s Vision
+                </p>
+                <p className="text-sm sm:text-base font-semibold text-[#0B1F3A] leading-relaxed">
+                  &ldquo;{PERSONAL_INFO.founderVision}&rdquo;
+                </p>
+                <p className="text-[11px] sm:text-xs font-bold text-[#1E4E8C]">
+                  &ndash; Nilupul Dissanayaka &middot; Chairman &amp; Group CEO,
+                  Net Lanka Group
                 </p>
               </blockquote>
 
-              {/* 3 Leadership Pillars */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+              {/* Three Core Leadership Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
                 {LEADERSHIP_PILLARS.map((pillar, index) => {
                   const Icon = PILLAR_ICONS[index];
                   return (
                     <div
                       key={pillar.title}
-                      className="rounded-xl bg-white border border-[#EADFD3] p-5"
+                      className="rounded-xl bg-white border border-[#E6DFD5] p-4 sm:p-5 hover:border-[#1E4E8C]/40 transition-colors"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center mb-3.5">
+                      <div className="w-9 h-9 rounded-lg bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center mb-3">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <h2 className="font-display text-sm font-bold text-[#0B1F3A] mb-1.5">
+                      <h3 className="font-display text-sm font-bold text-[#0B1F3A] mb-1.5">
                         {pillar.title}
-                      </h2>
-                      <p className="text-xs text-[#42546E] leading-relaxed">
+                      </h3>
+                      <p className="text-xs text-[#475569] leading-relaxed">
                         {pillar.description}
                       </p>
                     </div>
@@ -160,69 +284,100 @@ export default function AboutPage() {
       </section>
 
       {/* =====================================================================
-          3. BUSINESS OWNERSHIP & VENTURES (Soft Pastel Light Brown)
+          3. COMPANIES FOUNDED & LED — COMPLETE PORTFOLIO (Soft Pastel Sand)
          ===================================================================== */}
-      <section className="py-20 lg:py-24 bg-[#F7F2EC] border-y border-[#EADFD3]">
+      <section className="py-14 sm:py-16 lg:py-24 bg-[#F8F5F0] border-b border-[#E6DFD5]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex items-center gap-3 mb-10">
-            <div className="w-10 h-10 rounded-xl bg-[#0B1F3A] text-white flex items-center justify-center">
-              <Building2 className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9C7D60]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
+            <div className="max-w-2xl">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-2">
                 Ownership &amp; Governance
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] tracking-tight">
                 Companies Founded &amp; Led
               </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+                Parent group, flagship technology enterprise, and specialized
+                subsidiaries operating under his executive leadership.
+              </p>
             </div>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors shrink-0"
+            >
+              View All Services
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {VENTURES.map((venture) => (
+          {/* Complete 4-Company Grid (Net Lanka Group, NetIT Technology, Net Lanka Travels, Net Media Hub) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+            {LEADERSHIP_COMPANIES.map((company) => (
               <article
-                key={venture.name}
-                className="rounded-2xl bg-white border border-[#EADFD3] p-8 shadow-sm flex flex-col justify-between"
+                key={company.name}
+                className="rounded-2xl bg-white border border-[#E6DFD5] p-5 sm:p-7 flex flex-col justify-between hover:border-[#1E4E8C]/40 transition-colors"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div>
-                      <span className="inline-block px-3 py-1 rounded-full bg-[#EEF4FA] text-[#1E4E8C] text-xs font-semibold mb-2">
-                        Established {venture.established}
-                      </span>
-                      <h3 className="font-display text-2xl font-bold text-[#0B1F3A]">
-                        {venture.name}
-                      </h3>
-                      <p className="text-sm font-semibold text-[#9C7D60] mt-0.5">
-                        {venture.role}
-                      </p>
+                  <div className="flex items-start justify-between gap-2.5 sm:gap-4 mb-3.5 sm:mb-5">
+                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                      <div className="h-11 sm:h-14 w-14 sm:w-20 px-1.5 sm:px-2 rounded-lg sm:rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0">
+                        <img
+                          src={company.logo}
+                          alt={`${company.name} official logo`}
+                          className="max-h-8 sm:max-h-11 max-w-full object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="inline-block px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full bg-[#EEF4FA] text-[#1E4E8C] text-[9.5px] sm:text-[11px] font-semibold mb-1 whitespace-nowrap">
+                          {company.badge}
+                        </span>
+                        <h3 className="font-display text-[15px] sm:text-xl font-bold text-[#0B1F3A] leading-tight sm:leading-snug">
+                          {company.name}
+                        </h3>
+                      </div>
                     </div>
-                    <a
-                      href={venture.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A]"
-                    >
-                      Visit
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
                   </div>
 
-                  <p className="text-sm sm:text-[15px] text-[#42546E] leading-relaxed mb-6">
-                    {venture.summary}
+                  <p className="text-xs sm:text-sm font-semibold text-[#8C6D51] mb-2.5">
+                    {company.role}
+                  </p>
+
+                  <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed mb-5">
+                    {company.summary}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-5 border-t border-[#F7F2EC]">
-                  {venture.highlights.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#F7F2EC] text-[#0B1F3A] text-xs font-medium"
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-[#F0EAE0]">
+                    {company.highlights.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md bg-[#F8F5F0] text-[#0B1F3A] text-[11px] sm:text-xs font-medium"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E4E8C] shrink-0" />
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-4 pt-3 border-t border-[#F0EAE0]">
+                    <Link
+                      to={`/services/${company.linkedSlug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1E4E8C]" />
-                      {tag}
-                    </span>
-                  ))}
+                      Company Details
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <a
+                      href={company.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+                    >
+                      Website
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -231,84 +386,195 @@ export default function AboutPage() {
       </section>
 
       {/* =====================================================================
-          4. CAREER TIMELINE & ACADEMIC CREDENTIALS (Crisp White)
+          4. CAREER JOURNEY — DEDICATED EXECUTIVE TIMELINE (Crisp Pure White)
          ===================================================================== */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section className="py-14 sm:py-16 lg:py-24 bg-white border-b border-[#E6DFD5]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {/* Career Experience Timeline */}
-            <div className="rounded-2xl bg-white border border-[#EADFD3] p-8">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-xl bg-[#0B1F3A] text-white flex items-center justify-center">
-                  <Briefcase className="w-4 h-4" />
-                </div>
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0B1F3A]">
-                  Career Journey
-                </h2>
-              </div>
-
-              <div className="space-y-7 border-l-2 border-[#EADFD3] pl-6 ml-2">
-                {CAREER_TIMELINE.map((item) => (
-                  <div key={`${item.title}-${item.organization}`} className="relative">
-                    <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[#1E4E8C] ring-4 ring-[#EEF4FA]" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#9C7D60]">
-                      {item.period}
-                    </span>
-                    <h3 className="font-display text-base font-bold text-[#0B1F3A] mt-0.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm font-semibold text-[#1E4E8C]">
-                      {item.organization}
-                    </p>
-                    <p className="text-sm text-[#42546E] mt-1.5 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+            <div className="max-w-2xl">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-2">
+                Executive Track Record
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] tracking-tight">
+                Career Journey
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+                A progression from enterprise software engineering into founding
+                and leading diversified businesses across Sri Lanka.
+              </p>
             </div>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#8C6D51] shrink-0">
+              <Briefcase className="w-4 h-4 text-[#1E4E8C]" />
+              <span>{CAREER_TIMELINE.length} Key Milestones</span>
+            </div>
+          </div>
 
-            {/* Education Credentials */}
-            <div className="rounded-2xl bg-white border border-[#EADFD3] p-8 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="w-10 h-10 rounded-xl bg-[#1E4E8C] text-white flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5" />
-                  </div>
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0B1F3A]">
-                    Education &amp; Qualifications
-                  </h2>
-                </div>
+          {/* Structured Executive Career Timeline */}
+          <div className="space-y-4 sm:space-y-5">
+            {CAREER_TIMELINE.map((item, index) => {
+              const isCurrent = item.period.toLowerCase().includes("present");
+              const stepNumber = String(index + 1).padStart(2, "0");
 
-                <div className="space-y-5">
-                  {EDUCATION_HISTORY.map((edu) => (
-                    <div
-                      key={edu.institution}
-                      className="rounded-xl bg-[#F7F2EC] border border-[#EADFD3] p-5"
-                    >
-                      <h3 className="font-display text-base font-bold text-[#0B1F3A]">
-                        {edu.degree}
+              return (
+                <article
+                  key={`${item.title}-${item.organization}`}
+                  className={`group relative rounded-2xl bg-[#F8F5F0]/75 hover:bg-[#F8F5F0] border border-[#E6DFD5] border-l-4 ${
+                    isCurrent
+                      ? "border-l-[#1E4E8C]"
+                      : "border-l-[#0B1F3A]/25 hover:border-l-[#1E4E8C]/70"
+                  } transition-colors p-5 sm:p-7`}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+                    {/* Period & Milestone Index Column */}
+                    <div className="lg:col-span-3 flex flex-wrap lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2.5">
+                      <div className="inline-flex items-center gap-2.5">
+                        <span
+                          className={`inline-flex items-center justify-center w-7 h-7 rounded-md font-display text-[11px] font-extrabold tracking-wider ${
+                            isCurrent
+                              ? "bg-[#0B1F3A] text-white"
+                              : "bg-[#EEF4FA] text-[#1E4E8C]"
+                          }`}
+                        >
+                          {stepNumber}
+                        </span>
+                        <span className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#0B1F3A]">
+                          {item.period}
+                        </span>
+                      </div>
+
+                      {isCurrent && (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF4FA] text-[#1E4E8C] text-[11px] font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#1E4E8C]" />
+                          Active Leadership
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Role Details Column */}
+                    <div className="lg:col-span-9 lg:border-l lg:border-[#E6DFD5] lg:pl-8">
+                      <h3 className="font-display text-base sm:text-xl font-bold text-[#0B1F3A] group-hover:text-[#1E4E8C] transition-colors">
+                        {item.title}
                       </h3>
-                      <p className="text-sm font-semibold text-[#1E4E8C] mt-0.5">
-                        {edu.institution}
-                      </p>
-                      <p className="text-sm text-[#42546E] mt-2 leading-relaxed">
-                        {edu.detail}
+
+                      <div className="mt-1 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1E4E8C]">
+                        <Building2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>{item.organization}</span>
+                      </div>
+
+                      <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] text-[#475569] leading-relaxed max-w-3xl">
+                        {item.description}
                       </p>
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-              <div className="mt-8 pt-6 border-t border-[#F7F2EC]">
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+      {/* =====================================================================
+          5. EDUCATION & QUALIFICATIONS — DEDICATED CREDENTIALS (Soft Sand)
+         ===================================================================== */}
+      <section className="py-14 sm:py-16 lg:py-24 bg-[#F8F5F0]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+            <div className="max-w-2xl">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-2">
+                Academic Foundation
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] tracking-tight">
+                Education &amp; Qualifications
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+                Formal academic qualifications in software engineering and
+                computing supporting technical governance and business strategy.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#8C6D51] shrink-0">
+              <GraduationCap className="w-4 h-4 text-[#1E4E8C]" />
+              <span>Academic Credentials</span>
+            </div>
+          </div>
+
+          {/* Three-Column Academic Credential Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {EDUCATION_HISTORY.map((edu, index) => {
+              const meta = EDUCATION_META[index] || {
+                label: "Qualification",
+                Icon: GraduationCap,
+              };
+              const Icon = meta.Icon;
+
+              return (
+                <article
+                  key={edu.institution}
+                  className="rounded-2xl bg-white border border-[#E6DFD5] border-t-2 border-t-[#1E4E8C]/80 p-5 sm:p-7 flex flex-col justify-between hover:border-[#1E4E8C]/50 transition-colors"
                 >
-                  Explore Services &amp; Capabilities
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-5">
+                      <div
+                        className={`w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl text-white flex items-center justify-center shrink-0 ${
+                          index === 0 ? "bg-[#0B1F3A]" : "bg-[#1E4E8C]"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                      </div>
+                      <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#EEF4FA] text-[9.5px] sm:text-[11px] font-bold uppercase tracking-wide sm:tracking-wider text-[#1E4E8C] whitespace-nowrap">
+                        {meta.label}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#0B1F3A] leading-snug">
+                      {edu.degree}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm font-semibold text-[#1E4E8C] mt-1.5">
+                      {edu.institution}
+                    </p>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mt-4 pt-4 border-t border-[#F0EAE0]">
+                    {edu.detail}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Clean Executive Next-Step Strip */}
+          <div className="mt-10 sm:mt-12 rounded-2xl bg-[#0B1F3A] text-white px-6 py-7 sm:px-10 sm:py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C2A68C]">
+                Next Step
+              </p>
+              <h3 className="font-display text-lg sm:text-2xl font-extrabold tracking-tight mt-1">
+                Explore the Companies &amp; Services
+              </h3>
+              <p className="text-xs sm:text-sm text-white/75 mt-1.5 leading-relaxed">
+                Discover how Net Lanka Group and NetIT Technology partner with
+                organizations across technology, tourism, marketing, and business
+                setup.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 shrink-0">
+              <Link
+                to="/services"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-lg bg-white text-[#0B1F3A] text-xs sm:text-sm font-bold hover:bg-[#EEF4FA] transition-colors whitespace-nowrap"
+              >
+                Explore Services
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-lg bg-[#1E4E8C] text-white text-xs sm:text-sm font-semibold hover:bg-[#1E4E8C]/85 transition-colors whitespace-nowrap"
+              >
+                Get in Touch
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </Link>
             </div>
           </div>
         </div>

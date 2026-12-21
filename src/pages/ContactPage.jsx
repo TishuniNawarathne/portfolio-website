@@ -103,20 +103,21 @@ export default function ContactPage() {
   return (
     <div>
       {/* =====================================================================
-          1. PAGE HEADER BANNER (Soft Pastel Light Brown)
+          1. CLEAN PAGE HEADER (Soft Pastel Sand)
          ===================================================================== */}
-      <section className="bg-[#F7F2EC] border-b border-[#EADFD3] py-16 lg:py-20">
+      <section className="bg-[#F8F5F0] border-b border-[#E6DFD5] py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9C7D60] mb-3">
-              Contact Me
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51] mb-3">
+              Contact Office
             </p>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1F3A] tracking-tight leading-tight">
               Let&apos;s Start a Direct Conversation
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#42546E] leading-relaxed">
-              Submit the form below to send your project inquiry directly via WhatsApp,
-              or reach our Kandy office through any of the channels listed.
+            <p className="mt-4 text-base text-[#475569] leading-relaxed">
+              Submit the form below to send your project inquiry directly via
+              WhatsApp, or reach our Kandy office through any of the official
+              channels listed.
             </p>
           </div>
         </div>
@@ -125,18 +126,25 @@ export default function ContactPage() {
       {/* =====================================================================
           2. TWO-COLUMN CONTACT DETAILS & WHATSAPP FORM (Crisp White)
          ===================================================================== */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Column: Direct Office & Contact Info */}
-            <div className="lg:col-span-5 rounded-2xl bg-white border border-[#EADFD3] overflow-hidden shadow-sm">
-              <div className="bg-[#0B1F3A] text-white px-7 py-6">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C2A68C]">
-                  Direct Office
-                </p>
-                <h2 className="font-display text-xl font-bold mt-1">
-                  NetIT Technology &amp; Net Lanka Group
-                </h2>
+            <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E6DFD5] overflow-hidden">
+              <div className="bg-[#0B1F3A] text-white px-7 py-6 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C2A68C]">
+                    Head Office · Kandy
+                  </p>
+                  <h2 className="font-display text-lg sm:text-xl font-bold mt-1">
+                    Net Lanka Group &amp; NetIT
+                  </h2>
+                </div>
+                <img
+                  src="/netlankagroup.png"
+                  alt="Net Lanka Group Logo"
+                  className="w-12 h-12 rounded-xl bg-white p-1 object-contain shrink-0"
+                />
               </div>
 
               <div className="p-7 space-y-6">
@@ -161,15 +169,29 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#9C7D60]">
-                      Phone &amp; WhatsApp
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#8C6D51]">
+                      Direct &amp; Group Office Lines
                     </p>
-                    <a
-                      href={`tel:+${PERSONAL_INFO.phoneRaw}`}
-                      className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors mt-1 block"
-                    >
-                      {PERSONAL_INFO.phoneDisplay}
-                    </a>
+                    <div className="mt-1 space-y-1">
+                      <a
+                        href={`tel:+${PERSONAL_INFO.phoneRaw}`}
+                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                      >
+                        {PERSONAL_INFO.phoneDisplay}{" "}
+                        <span className="text-xs font-normal text-[#475569]">
+                          (Direct / WhatsApp)
+                        </span>
+                      </a>
+                      <a
+                        href={`tel:+${PERSONAL_INFO.groupPhoneRaw}`}
+                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                      >
+                        {PERSONAL_INFO.groupPhoneDisplay}{" "}
+                        <span className="text-xs font-normal text-[#475569]">
+                          (Net Lanka Group Office)
+                        </span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -179,15 +201,23 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#9C7D60]">
-                      Email Address
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#8C6D51]">
+                      Email Addresses
                     </p>
-                    <a
-                      href={`mailto:${PERSONAL_INFO.email}`}
-                      className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors mt-1 block"
-                    >
-                      {PERSONAL_INFO.email}
-                    </a>
+                    <div className="mt-1 space-y-1">
+                      <a
+                        href={`mailto:${PERSONAL_INFO.email}`}
+                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                      >
+                        {PERSONAL_INFO.email}
+                      </a>
+                      <a
+                        href={`mailto:${PERSONAL_INFO.netitEmail}`}
+                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                      >
+                        {PERSONAL_INFO.netitEmail}
+                      </a>
+                    </div>
                   </div>
                 </div>
 

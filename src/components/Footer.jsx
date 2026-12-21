@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Globe } from "lucide-react";
-import { PERSONAL_INFO } from "../data/portfolioData";
+import { PERSONAL_INFO, SERVICES_LIST } from "../data/portfolioData";
 
 /* Inline SVG brand icons for LinkedIn and Facebook */
 const LinkedInIcon = ({ className = "w-4 h-4" }) => (
@@ -18,24 +18,24 @@ const FacebookIcon = ({ className = "w-4 h-4" }) => (
 const FOOTER_ROUTES = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About & Background" },
-  { to: "/services", label: "Services" },
-  { to: "/contact", label: "Contact Me" },
+  { to: "/services", label: "All Services" },
+  { to: "/contact", label: "Contact Office" },
 ];
 
 /**
  * Footer Component
- * Executive Deep Navy Blue footer with clean spacing, page links,
- * venture websites, and direct contact information.
+ * Executive Deep Navy Blue footer with clear navigation, direct links to
+ * individual service pages, group company links, and Kandy office details.
  */
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0B1F3A] text-white">
+    <footer className="bg-[#071529] text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/10">
-          {/* Executive Brand Overview */}
-          <div className="md:col-span-5 space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          {/* Column 1: Executive Brand Overview */}
+          <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3.5">
               <div className="w-10 h-10 rounded-lg bg-[#1E4E8C] text-white flex items-center justify-center font-display font-extrabold text-sm tracking-wider">
                 ND
@@ -45,7 +45,7 @@ export default function Footer() {
                   {PERSONAL_INFO.shortName}
                 </p>
                 <p className="text-[11px] uppercase tracking-[0.16em] text-[#C2A68C]">
-                  Founder &amp; Group CEO
+                  Chairman &amp; Group CEO
                 </p>
               </div>
             </div>
@@ -53,7 +53,7 @@ export default function Footer() {
               Founder, Owner &amp; CEO of NetIT Technology and Founder, Chairman &amp;
               Group CEO of Net Lanka Group (Pvt) Ltd — headquartered in Kandy, Sri Lanka.
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center gap-2.5 pt-1">
               <a
                 href={PERSONAL_INFO.socials.linkedin}
                 target="_blank"
@@ -73,10 +73,10 @@ export default function Footer() {
                 <FacebookIcon />
               </a>
               <a
-                href={PERSONAL_INFO.socials.netitWebsite}
+                href={PERSONAL_INFO.socials.netLankaWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="NetIT Technology Website"
+                aria-label="Net Lanka Group Website"
                 className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-[#1E4E8C] transition-colors"
               >
                 <Globe className="w-4 h-4" />
@@ -84,10 +84,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Site Pages */}
-          <div className="md:col-span-3">
+          {/* Column 2: Primary Navigation */}
+          <div className="lg:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C2A68C] mb-5">
-              Pages
+              Navigation
             </h3>
             <ul className="space-y-3">
               {FOOTER_ROUTES.map((item) => (
@@ -103,8 +103,27 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Companies & Direct Contact */}
-          <div className="md:col-span-4">
+          {/* Column 3: Individual Services Quick Links */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C2A68C] mb-5">
+              Core Services
+            </h3>
+            <ul className="space-y-2.5">
+              {SERVICES_LIST.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="text-sm text-white/80 hover:text-[#EADFD3] transition-colors"
+                  >
+                    {service.shortTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Group Companies & Kandy Office */}
+          <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C2A68C] mb-5">
               Ventures &amp; Office
             </h3>
@@ -131,8 +150,21 @@ export default function Footer() {
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#C2A68C]" />
                 </a>
               </li>
-              <li className="pt-1 text-white/70">{PERSONAL_INFO.officeAddress}</li>
               <li>
+                <a
+                  href={PERSONAL_INFO.socials.netLankaTravels}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#EADFD3] transition-colors"
+                >
+                  Net Lanka Travels
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C2A68C]" />
+                </a>
+              </li>
+              <li className="pt-1 text-xs text-white/65 leading-relaxed">
+                {PERSONAL_INFO.officeAddress}
+              </li>
+              <li className="text-xs">
                 <a
                   href={`tel:+${PERSONAL_INFO.phoneRaw}`}
                   className="hover:text-[#EADFD3] transition-colors"
@@ -152,11 +184,11 @@ export default function Footer() {
         </div>
 
         {/* Copyright Row */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-3 text-xs text-white/55">
           <p>
             &copy; {currentYear} {PERSONAL_INFO.fullName}. All rights reserved.
           </p>
-          <p>Kandy, Sri Lanka</p>
+          <p>Kandy, Central Province, Sri Lanka</p>
         </div>
       </div>
     </footer>
