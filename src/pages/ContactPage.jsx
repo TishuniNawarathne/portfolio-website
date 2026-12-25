@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
   MapPin,
@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Globe,
   MessageCircle,
+  ChevronDown,
+  Check,
 } from "lucide-react";
 import { PERSONAL_INFO, SERVICES_LIST } from "../data/portfolioData";
 
@@ -43,6 +45,39 @@ export default function ContactPage() {
   });
   const [errors, setErrors] = useState({});
   const [sentToWhatsApp, setSentToWhatsApp] = useState(false);
+  const [serviceDropdownOpen, setServiceDropdownOpen] = useState(false);
+  const serviceDropdownRef = useRef(null);
+
+  const serviceOptions = [
+    ...SERVICES_LIST.map((srv) => srv.title),
+    "Business Partnership / Consulting",
+    "Other",
+  ];
+
+  // Close custom service dropdown on outside click/touch or Escape key
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        serviceDropdownRef.current &&
+        !serviceDropdownRef.current.contains(event.target)
+      ) {
+        setServiceDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setServiceDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   // Update controlled form inputs and clear inline field errors
   const handleChange = (e) => {
@@ -131,63 +166,63 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Column: Direct Office & Contact Info */}
             <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E6DFD5] overflow-hidden">
-              <div className="bg-[#0B1F3A] text-white px-7 py-6 flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C2A68C]">
+              <div className="bg-[#0B1F3A] text-white px-5 py-4 sm:px-7 sm:py-6 flex items-center justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C2A68C]">
                     Head Office · Kandy
                   </p>
-                  <h2 className="font-display text-lg sm:text-xl font-bold mt-1">
+                  <h2 className="font-display text-base sm:text-xl font-bold mt-0.5 sm:mt-1 leading-snug">
                     Net Lanka Group &amp; NetIT
                   </h2>
                 </div>
                 <img
                   src="/netlankagroup.png"
                   alt="Net Lanka Group Logo"
-                  className="w-12 h-12 rounded-xl bg-white p-1 object-contain shrink-0"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white p-1 object-contain shrink-0"
                 />
               </div>
 
-              <div className="p-7 space-y-6">
+              <div className="p-5 sm:p-7 space-y-5 sm:space-y-6">
                 {/* Office Address */}
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#9C7D60]">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#9C7D60]">
                       Kandy Office
                     </p>
-                    <p className="text-sm font-medium text-[#0B1F3A] mt-1 leading-relaxed">
+                    <p className="text-[13px] sm:text-sm font-medium text-[#0B1F3A] mt-1 leading-relaxed break-words">
                       {PERSONAL_INFO.officeAddress}
                     </p>
                   </div>
                 </div>
 
                 {/* Phone & WhatsApp */}
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5" />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#8C6D51]">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8C6D51]">
                       Direct &amp; Group Office Lines
                     </p>
-                    <div className="mt-1 space-y-1">
+                    <div className="mt-1 space-y-1.5 sm:space-y-1">
                       <a
                         href={`tel:+${PERSONAL_INFO.phoneRaw}`}
-                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                        className="text-[13px] sm:text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
                       >
-                        {PERSONAL_INFO.phoneDisplay}{" "}
-                        <span className="text-xs font-normal text-[#475569]">
+                        <span className="whitespace-nowrap">{PERSONAL_INFO.phoneDisplay}</span>{" "}
+                        <span className="text-xs font-normal text-[#475569] block sm:inline">
                           (Direct / WhatsApp)
                         </span>
                       </a>
                       <a
                         href={`tel:+${PERSONAL_INFO.groupPhoneRaw}`}
-                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                        className="text-[13px] sm:text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
                       >
-                        {PERSONAL_INFO.groupPhoneDisplay}{" "}
-                        <span className="text-xs font-normal text-[#475569]">
+                        <span className="whitespace-nowrap">{PERSONAL_INFO.groupPhoneDisplay}</span>{" "}
+                        <span className="text-xs font-normal text-[#475569] block sm:inline">
                           (Net Lanka Group Office)
                         </span>
                       </a>
@@ -196,24 +231,24 @@ export default function ContactPage() {
                 </div>
 
                 {/* Email */}
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4FA] text-[#1E4E8C] flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#8C6D51]">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8C6D51]">
                       Email Addresses
                     </p>
                     <div className="mt-1 space-y-1">
                       <a
                         href={`mailto:${PERSONAL_INFO.email}`}
-                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                        className="text-[13px] sm:text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block break-all sm:break-normal"
                       >
                         {PERSONAL_INFO.email}
                       </a>
                       <a
                         href={`mailto:${PERSONAL_INFO.netitEmail}`}
-                        className="text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
+                        className="text-[13px] sm:text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block break-all sm:break-normal"
                       >
                         {PERSONAL_INFO.netitEmail}
                       </a>
@@ -222,15 +257,15 @@ export default function ContactPage() {
                 </div>
 
                 {/* Business Hours */}
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#F7F2EC] text-[#9C7D60] flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5" />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F7F2EC] text-[#9C7D60] flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#9C7D60]">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#9C7D60]">
                       Office Hours
                     </p>
-                    <div className="mt-1 space-y-1 text-sm text-[#42546E]">
+                    <div className="mt-1 space-y-1 text-[13px] sm:text-sm text-[#42546E]">
                       {PERSONAL_INFO.hours.map((item) => (
                         <p key={item.days}>
                           <strong className="text-[#0B1F3A]">{item.days}:</strong>{" "}
@@ -242,45 +277,45 @@ export default function ContactPage() {
                 </div>
 
                 {/* Official Social Profiles */}
-                <div className="pt-5 border-t border-[#F7F2EC]">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#9C7D60] mb-3.5">
+                <div className="pt-4 sm:pt-5 border-t border-[#F7F2EC]">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#9C7D60] mb-3 sm:mb-3.5">
                     Official Profiles
                   </p>
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5">
                     <a
                       href={PERSONAL_INFO.socials.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#EEF4FA] text-[#0B1F3A] text-xs font-semibold hover:bg-[#1E4E8C] hover:text-white transition-colors"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-2 sm:px-3.5 rounded-lg bg-[#EEF4FA] text-[#0B1F3A] text-xs font-semibold hover:bg-[#1E4E8C] hover:text-white transition-colors"
                     >
-                      <LinkedInIcon className="w-3.5 h-3.5" />
+                      <LinkedInIcon className="w-3.5 h-3.5 shrink-0" />
                       LinkedIn
                     </a>
                     <a
                       href={PERSONAL_INFO.socials.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#EEF4FA] text-[#0B1F3A] text-xs font-semibold hover:bg-[#1E4E8C] hover:text-white transition-colors"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-2 sm:px-3.5 rounded-lg bg-[#EEF4FA] text-[#0B1F3A] text-xs font-semibold hover:bg-[#1E4E8C] hover:text-white transition-colors"
                     >
-                      <FacebookIcon className="w-3.5 h-3.5" />
+                      <FacebookIcon className="w-3.5 h-3.5 shrink-0" />
                       Facebook
                     </a>
                     <a
                       href={PERSONAL_INFO.socials.netitWebsite}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F7F2EC] text-[#0B1F3A] text-xs font-semibold hover:bg-[#0B1F3A] hover:text-white transition-colors"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-2 sm:px-3.5 rounded-lg bg-[#F7F2EC] text-[#0B1F3A] text-xs font-semibold hover:bg-[#0B1F3A] hover:text-white transition-colors"
                     >
-                      <Globe className="w-3.5 h-3.5" />
+                      <Globe className="w-3.5 h-3.5 shrink-0" />
                       NetIT
                     </a>
                     <a
                       href={PERSONAL_INFO.socials.netLankaWebsite}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F7F2EC] text-[#0B1F3A] text-xs font-semibold hover:bg-[#0B1F3A] hover:text-white transition-colors"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-2 sm:px-3.5 rounded-lg bg-[#F7F2EC] text-[#0B1F3A] text-xs font-semibold hover:bg-[#0B1F3A] hover:text-white transition-colors"
                     >
-                      <Globe className="w-3.5 h-3.5" />
+                      <Globe className="w-3.5 h-3.5 shrink-0" />
                       Net Lanka
                     </a>
                   </div>
@@ -430,22 +465,69 @@ export default function ContactPage() {
                       >
                         Service / Topic
                       </label>
-                      <select
-                        id="contact-service"
-                        name="service"
-                        value={formData.service}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg bg-white border border-[#EADFD3] text-sm text-[#0B1F3A] focus:outline-none focus:border-[#1E4E8C] focus:ring-2 focus:ring-[#1E4E8C]/20 transition-all"
-                      >
-                        {SERVICES_LIST.map((srv) => (
-                          <option key={srv.id} value={srv.title}>
-                            {srv.title}
-                          </option>
-                        ))}
-                        <option value="Business Partnership / Consulting">
-                          Business Partnership / Consulting
-                        </option>
-                      </select>
+                      <div className="relative" ref={serviceDropdownRef}>
+                        <button
+                          id="contact-service"
+                          type="button"
+                          aria-haspopup="listbox"
+                          aria-expanded={serviceDropdownOpen}
+                          onClick={() => setServiceDropdownOpen((prev) => !prev)}
+                          className={`w-full flex items-center justify-between gap-3 pl-4 pr-3.5 py-3 rounded-lg bg-white border text-left text-sm text-[#0B1F3A] shadow-[0_1px_2px_rgba(11,31,58,0.04)] focus:outline-none transition-all cursor-pointer ${
+                            serviceDropdownOpen
+                              ? "border-[#1E4E8C] ring-2 ring-[#1E4E8C]/20"
+                              : "border-[#EADFD3] hover:border-[#C2A68C] focus:border-[#1E4E8C] focus:ring-2 focus:ring-[#1E4E8C]/20"
+                          }`}
+                        >
+                          <span className="truncate">{formData.service}</span>
+                          <ChevronDown
+                            className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                              serviceDropdownOpen
+                                ? "rotate-180 text-[#1E4E8C]"
+                                : "text-[#42546E]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+
+                        {serviceDropdownOpen && (
+                          <ul
+                            role="listbox"
+                            aria-labelledby="contact-service"
+                            className="absolute left-0 right-0 z-30 mt-1.5 max-h-60 overflow-y-auto rounded-xl bg-white border border-[#EADFD3] shadow-lg py-1.5"
+                          >
+                            {serviceOptions.map((option) => {
+                              const isSelected = formData.service === option;
+                              return (
+                                <li key={option} role="option" aria-selected={isSelected}>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setFormData((prev) => ({
+                                        ...prev,
+                                        service: option,
+                                      }));
+                                      setServiceDropdownOpen(false);
+                                    }}
+                                    className={`w-full flex items-center justify-between gap-2.5 px-4 py-2.5 text-left text-sm leading-snug transition-colors cursor-pointer ${
+                                      isSelected
+                                        ? "bg-[#EEF4FA] text-[#1E4E8C] font-semibold"
+                                        : "text-[#0B1F3A] hover:bg-[#F7F2EC]"
+                                    }`}
+                                  >
+                                    <span className="break-words">{option}</span>
+                                    {isSelected && (
+                                      <Check
+                                        className="w-4 h-4 shrink-0 text-[#1E4E8C]"
+                                        aria-hidden="true"
+                                      />
+                                    )}
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -479,9 +561,9 @@ export default function ContactPage() {
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-lg bg-[#1E4E8C] text-white text-sm font-semibold shadow-sm hover:bg-[#0B1F3A] transition-colors cursor-pointer"
+                      className="w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-lg bg-[#1E4E8C] text-white text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#0B1F3A] transition-colors cursor-pointer"
                     >
-                      <MessageCircle className="w-4 h-4" />
+                      <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                       Send Message via WhatsApp
                     </button>
                   </div>
