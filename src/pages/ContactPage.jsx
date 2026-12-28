@@ -30,7 +30,7 @@ const FacebookIcon = ({ className = "w-4 h-4" }) => (
  * ContactPage Component
  * Dedicated Contact page featuring Kandy office details, business hours,
  * official profiles, and a validated inquiry form that sends directly
- * through WhatsApp (+94 71 532 5512).
+ * through WhatsApp (+94 77 541 3010).
  */
 export default function ContactPage() {
   const location = useLocation();
@@ -205,9 +205,9 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8C6D51]">
-                      Direct &amp; Group Office Lines
+                      Phone / WhatsApp
                     </p>
-                    <div className="mt-1 space-y-1.5 sm:space-y-1">
+                    <div className="mt-1">
                       <a
                         href={`tel:+${PERSONAL_INFO.phoneRaw}`}
                         className="text-[13px] sm:text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
@@ -215,15 +215,6 @@ export default function ContactPage() {
                         <span className="whitespace-nowrap">{PERSONAL_INFO.phoneDisplay}</span>{" "}
                         <span className="text-xs font-normal text-[#475569] block sm:inline">
                           (Direct / WhatsApp)
-                        </span>
-                      </a>
-                      <a
-                        href={`tel:+${PERSONAL_INFO.groupPhoneRaw}`}
-                        className="text-[13px] sm:text-sm font-semibold text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors block"
-                      >
-                        <span className="whitespace-nowrap">{PERSONAL_INFO.groupPhoneDisplay}</span>{" "}
-                        <span className="text-xs font-normal text-[#475569] block sm:inline">
-                          (Net Lanka Group Office)
                         </span>
                       </a>
                     </div>

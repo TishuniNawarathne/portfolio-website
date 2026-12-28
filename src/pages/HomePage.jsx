@@ -55,7 +55,7 @@ export default function HomePage() {
 
               <p className="text-base text-[#475569] leading-relaxed max-w-2xl">
                 Sri Lankan software engineer and entrepreneur leading a diversified
-                group of over 75 professionals across technology, tourism, creative
+                group of over 75 professionals across technology, creative
                 digital marketing, and corporate business setup from Kandy.
               </p>
 
@@ -136,7 +136,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-3 text-base text-[#475569]">
                 Specialized companies and divisions under Net Lanka Group delivering
-                technology, tourism, digital marketing, and corporate setup across Sri Lanka.
+                technology, digital marketing, and corporate setup across Sri Lanka.
               </p>
             </div>
             <Link
@@ -149,7 +149,7 @@ export default function HomePage() {
           </div>
 
           {/* Official Company Logo Cards — Each Links Directly to Its Dedicated Detail Page */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SERVICES_LIST.map((service) => (
               <Link
                 key={service.slug}
@@ -373,7 +373,7 @@ export default function HomePage() {
               </h2>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed">
                 Connect directly with N. Nilupul Dissanayaka and the Net Lanka
-                Group team in Kandy for technology, tourism, creative marketing,
+                Group team in Kandy for technology, creative marketing,
                 or business registration inquiries.
               </p>
             </div>

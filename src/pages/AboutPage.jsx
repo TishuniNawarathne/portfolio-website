@@ -35,22 +35,6 @@ const EDUCATION_META = [
 /* Complete portfolio of companies founded and led under N. Nilupul Dissanayaka */
 const SUBSIDIARY_COMPANIES = [
   {
-    name: "Net Lanka Travels",
-    logo: "/netlankatravels.webp",
-    badge: "Tourism & Hospitality",
-    role: "Chairman & Group CEO · Net Lanka Group Subsidiary",
-    website: PERSONAL_INFO.socials.netLankaTravels,
-    linkedSlug: "net-lanka-travels",
-    summary:
-      SERVICES_LIST.find((s) => s.slug === "net-lanka-travels")?.description ||
-      "Curated Sri Lanka holiday packages, private chauffeur-driven tours, airport transfers, and vetted accommodation solutions.",
-    highlights: [
-      "Sri Lanka Round Tours",
-      "Private Tourist Transport",
-      "Hotel & Villa Coordination",
-    ],
-  },
-  {
     name: "Net Media Hub",
     logo: "/netmedialogo.webp",
     badge: "Creative & Digital Media",
@@ -204,10 +188,6 @@ export default function AboutPage() {
                   </strong>{" "}
                   (established January 2024), overseeing subsidiaries including{" "}
                   <strong className="text-[#0B1F3A] font-semibold">
-                    Net Lanka Travels
-                  </strong>{" "}
-                  and{" "}
-                  <strong className="text-[#0B1F3A] font-semibold">
                     Net Media Hub
                   </strong>
                   .
@@ -237,8 +217,23 @@ export default function AboutPage() {
                     Envoy Media Group
                   </strong>
                   . Today, he leads a multidisciplinary workforce of over 75
-                  professionals delivering trusted services across Sri Lanka and
-                  international markets.
+                  professionals — including{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    40 skilled professionals
+                  </strong>{" "}
+                  at{" "}
+                  <strong className="text-[#1E4E8C] font-semibold">
+                    NetIT Technology
+                  </strong>
+                  , which has rapidly grown to deliver{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    2,840+ projects
+                  </strong>{" "}
+                  for{" "}
+                  <strong className="text-[#0B1F3A] font-semibold">
+                    2,245+ happy clients
+                  </strong>{" "}
+                  across Sri Lanka and international markets.
                 </p>
               </div>
 
@@ -310,8 +305,8 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          {/* Complete 4-Company Grid (Net Lanka Group, NetIT Technology, Net Lanka Travels, Net Media Hub) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+          {/* Complete 3-Company Grid (Net Lanka Group, NetIT Technology, Net Media Hub) */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7">
             {LEADERSHIP_COMPANIES.map((company) => (
               <article
                 key={company.name}
@@ -555,7 +550,7 @@ export default function AboutPage() {
               </h3>
               <p className="text-xs sm:text-sm text-white/75 mt-1.5 leading-relaxed">
                 Discover how Net Lanka Group and NetIT Technology partner with
-                organizations across technology, tourism, marketing, and business
+                organizations across technology, marketing, and business
                 setup.
               </p>
             </div>

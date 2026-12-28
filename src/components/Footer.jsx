@@ -150,17 +150,6 @@ export default function Footer() {
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#C2A68C]" />
                 </a>
               </li>
-              <li>
-                <a
-                  href={PERSONAL_INFO.socials.netLankaTravels}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#EADFD3] transition-colors"
-                >
-                  Net Lanka Travels
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C2A68C]" />
-                </a>
-              </li>
               <li className="pt-1 text-xs text-white/65 leading-relaxed">
                 {PERSONAL_INFO.officeAddress}
               </li>

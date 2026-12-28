@@ -10,10 +10,8 @@ export const PERSONAL_INFO = {
   headlineRole: "Chairman & Group CEO",
   location: "Kandy, Sri Lanka",
   officeAddress: "No. 349, 2nd Floor, Kandy Road, Ampitiya, Kandy 20000, Sri Lanka",
-  phoneDisplay: "+94 71 532 5512",
-  phoneRaw: "94715325512",
-  groupPhoneDisplay: "+94 77 541 3010",
-  groupPhoneRaw: "94775413010",
+  phoneDisplay: "+94 77 541 3010",
+  phoneRaw: "94775413010",
   email: "info@netlankagroup.com",
   netitEmail: "info@netittechnology.com",
   founderVision:
@@ -28,9 +26,8 @@ export const PERSONAL_INFO = {
     netitWebsite: "https://netittechnology.com/",
     netLankaWebsite: "https://netlankagroup.com/",
     netLankaFounder: "https://netlankagroup.com/founder-nilupul-dissanayaka/",
-    netLankaTravels: "https://netlankatravels.com/",
     whatsapp:
-      "https://wa.me/94715325512?text=Hello%20Nilupul%2C%20I%20visited%20your%20portfolio%20website%20and%20would%20like%20to%20connect.",
+      "https://wa.me/94775413010?text=Hello%20Nilupul%2C%20I%20visited%20your%20portfolio%20website%20and%20would%20like%20to%20connect.",
   },
 };
 
@@ -39,7 +36,7 @@ export const HERO_STATS = [
   { target: 4, suffix: "+", label: "Years of Leadership" },
   { target: 5, suffix: "+", label: "Companies & Brands" },
   { target: 75, suffix: "+", label: "Group Professionals" },
-  { target: 100, suffix: "+", label: "Projects Delivered" },
+  { target: 2840, suffix: "+", label: "Projects Delivered" },
 ];
 
 /* Core leadership values displayed on Home and About */
@@ -72,7 +69,7 @@ export const VENTURES = [
     website: "https://netlankagroup.com/",
     linkedSlug: "business-registration-development",
     summary:
-      "A diversified Sri Lankan business conglomerate driven by vision and powered by excellence — uniting technology, tourism & hospitality, digital marketing, and business registration services.",
+      "A diversified Sri Lankan business conglomerate driven by vision and powered by excellence — uniting technology, digital marketing, and business registration services.",
     highlights: [
       "Multi-Sector Conglomerate",
       "75+ Group Professionals",
@@ -88,11 +85,11 @@ export const VENTURES = [
     website: "https://netittechnology.com/",
     linkedSlug: "netit-technology",
     summary:
-      "A Kandy-based software engineering, web development, and digital solutions company delivering custom web applications, e-commerce platforms, mobile apps, UI/UX design, and IT support.",
+      "A fast-growing Kandy-based software engineering, web development, and digital solutions company powered by 40 skilled professionals — having delivered 2,840+ projects for 2,245+ happy clients across custom web applications, e-commerce platforms, mobile apps, UI/UX design, and IT support.",
     highlights: [
-      "Web & Software Engineering",
-      "E-Commerce & Mobile Apps",
-      "UI/UX & IT Support",
+      "2,840+ Projects Delivered",
+      "2,245+ Happy Clients",
+      "40 Skilled Professionals",
     ],
   },
 ];
@@ -101,13 +98,40 @@ export const VENTURES = [
 export const SERVICE_CATEGORIES = [
   "All",
   "Technology",
-  "Tourism",
   "Marketing",
   "Business",
 ];
 
 /* Official Portfolio of Companies & Services — powers Home, Navbar hover, /services, and /services/:slug */
 export const SERVICES_LIST = [
+  {
+    id: "business-registration-development",
+    slug: "business-registration-development",
+    category: "Business",
+    companyName: "Net Lanka Group (Pvt) Ltd",
+    brandKey: "netlanka",
+    logo: "/netlankagroup.png",
+    title: "Business Registration & Corporate Setup",
+    shortTitle: "Net Lanka Group",
+    tagline: "Legal, efficient company registration and strategic advisory for Sri Lankan entrepreneurs.",
+    description:
+      "End-to-end Private Limited (Pvt Ltd) and sole proprietorship registration, corporate documentation, and startup launch guidance directly through Net Lanka Group.",
+    longDescription:
+      "Starting a business in Sri Lanka should be clear and stress-free. Net Lanka Group's corporate advisory division guides entrepreneurs through company name approval, legal registration, documentation, and initial digital setup — helping founders establish compliant businesses and focus on commercial growth.",
+    deliverables: [
+      "Private Limited (Pvt Ltd) Company Registration",
+      "Sole Proprietorship & Partnership Registration",
+      "Company Name Approval & Documentation Support",
+      "Startup Launch & Business Development Advisory",
+    ],
+    idealFor: [
+      "Entrepreneurs registering a new business legally in Sri Lanka",
+      "Growing agencies transitioning into Private Limited companies",
+      "Founders wanting one trusted partner for registration and digital launch",
+    ],
+    timeline: "1 – 3 Weeks",
+    website: "https://netlankagroup.com/",
+  },
   {
     id: "netit-technology",
     slug: "netit-technology",
@@ -117,11 +141,12 @@ export const SERVICES_LIST = [
     logo: "/netitlogoo.webp",
     title: "Technology & Software Solutions",
     shortTitle: "NetIT Technology",
-    tagline: "Modern web development, custom software systems, mobile apps, and IT support.",
+    tagline:
+      "Backed by 40 skilled professionals with 2,840+ projects delivered and 2,245+ happy clients across web, software, mobile apps, and IT support.",
     description:
-      "Full-service software engineering, corporate websites, e-commerce platforms, UI/UX design, and dependable technical support for businesses across Sri Lanka and overseas.",
+      "Rapidly growing full-service software engineering arm powered by 40 skilled professionals — delivering 2,840+ projects for 2,245+ happy clients across corporate websites, e-commerce platforms, UI/UX design, and dependable technical support in Sri Lanka and overseas.",
     longDescription:
-      "Founded by N. Nilupul Dissanayaka in December 2022, NetIT Technology serves as the flagship technology arm of the group. We engineer responsive corporate websites, React and Laravel web applications, e-commerce stores, mobile applications, and reliable IT & network systems built for speed, security, and long-term scale.",
+      "Founded by N. Nilupul Dissanayaka in December 2022, NetIT Technology has grown rapidly into the flagship technology arm of the group. Backed by a dedicated team of 40 skilled professionals, the company has successfully delivered 2,840+ projects and earned the trust of 2,245+ happy clients across Sri Lanka and overseas. We engineer responsive corporate websites, React and Laravel web applications, e-commerce stores, mobile applications, and reliable IT & network systems built for speed, security, and long-term scale.",
     deliverables: [
       "Corporate Websites & Custom Web Applications",
       "E-Commerce Stores & Payment Gateways",
@@ -135,34 +160,6 @@ export const SERVICES_LIST = [
     ],
     timeline: "2 – 8 Weeks",
     website: "https://netittechnology.com/",
-  },
-  {
-    id: "net-lanka-travels",
-    slug: "net-lanka-travels",
-    category: "Tourism",
-    companyName: "Net Lanka Travels",
-    brandKey: "travels",
-    logo: "/netlankatravels.webp",
-    title: "Tourism & Hospitality Solutions",
-    shortTitle: "Net Lanka Travels",
-    tagline: "Trusted Sri Lanka round tours, private transport, and accommodation coordination.",
-    description:
-      "Curated Sri Lanka holiday packages, private chauffeur-driven tours, airport transfers, and vetted accommodation solutions designed for effortless travel.",
-    longDescription:
-      "Net Lanka Travels is the dedicated tourism and hospitality division of Net Lanka Group (Pvt) Ltd. Combining deep local expertise with dependable service standards, we coordinate customized round tours, day excursions, airport transfers, and hotel stays for international tourists and corporate guests exploring Sri Lanka.",
-    deliverables: [
-      "Custom Sri Lanka Round Tours & Day Trips",
-      "Airport Transfers & Private Tourist Transport",
-      "Trusted Hotel, Villa & Resort Coordination",
-      "Corporate & Group Travel Logistics",
-    ],
-    idealFor: [
-      "International travelers seeking safe, curated Sri Lanka itineraries",
-      "Corporate groups requiring dependable island-wide transport",
-      "Travelers looking for transparent, all-in-one holiday planning",
-    ],
-    timeline: "Custom Itineraries",
-    website: "https://netlankatravels.com/",
   },
   {
     id: "net-media-hub",
@@ -192,34 +189,6 @@ export const SERVICES_LIST = [
     timeline: "Monthly Retainer / Campaign",
     website: "https://netlankagroup.com/",
   },
-  {
-    id: "business-registration-development",
-    slug: "business-registration-development",
-    category: "Business",
-    companyName: "Net Lanka Group (Pvt) Ltd",
-    brandKey: "netlanka",
-    logo: "/netlankagroup.png",
-    title: "Business Registration & Corporate Setup",
-    shortTitle: "Business Registration",
-    tagline: "Legal, efficient company registration and strategic advisory for Sri Lankan entrepreneurs.",
-    description:
-      "End-to-end Private Limited (Pvt Ltd) and sole proprietorship registration, corporate documentation, and startup launch guidance directly through Net Lanka Group.",
-    longDescription:
-      "Starting a business in Sri Lanka should be clear and stress-free. Net Lanka Group's corporate advisory division guides entrepreneurs through company name approval, legal registration, documentation, and initial digital setup — helping founders establish compliant businesses and focus on commercial growth.",
-    deliverables: [
-      "Private Limited (Pvt Ltd) Company Registration",
-      "Sole Proprietorship & Partnership Registration",
-      "Company Name Approval & Documentation Support",
-      "Startup Launch & Business Development Advisory",
-    ],
-    idealFor: [
-      "Entrepreneurs registering a new business legally in Sri Lanka",
-      "Growing agencies transitioning into Private Limited companies",
-      "Founders wanting one trusted partner for registration and digital launch",
-    ],
-    timeline: "1 – 3 Weeks",
-    website: "https://netlankagroup.com/",
-  },
 ];
 
 /* Career history displayed on the About page */
@@ -229,14 +198,14 @@ export const CAREER_TIMELINE = [
     title: "Founder, Chairman & Group CEO",
     organization: "Net Lanka Group (Pvt) Ltd",
     description:
-      "Leading a diversified Sri Lankan business group of 75+ professionals spanning technology (NetIT Technology), tourism (Net Lanka Travels), digital marketing (Net Media Hub), and business registration.",
+      "Leading a diversified Sri Lankan business group of 75+ professionals spanning technology (NetIT Technology), digital marketing (Net Media Hub), and business registration.",
   },
   {
     period: "Dec 2022 – Present",
     title: "Founder, Owner & CEO",
     organization: "NetIT Technology — Kandy, Sri Lanka",
     description:
-      "Founded and scaled a software engineering, web development, mobile app, and digital solutions company serving local and international clients.",
+      "Founded and rapidly scaled a software engineering, web development, mobile app, and digital solutions company to a team of 40 skilled professionals — delivering 2,840+ projects for 2,245+ happy local and international clients.",
   },
   {
     period: "Prior Experience",
