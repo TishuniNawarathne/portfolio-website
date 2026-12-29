@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, ArrowRight, MessageCircle, Clock } from "lucide-react";
+import { Check, ArrowRight, ArrowUpRight, MessageCircle, Clock } from "lucide-react";
 import {
   PERSONAL_INFO,
   SERVICE_CATEGORIES,
@@ -92,22 +92,22 @@ export default function ServicesPage() {
             {filteredServices.map((service) => (
               <article
                 key={service.slug}
-                className="group rounded-2xl bg-white border border-[#E6DFD5] hover:border-[#1E4E8C]/55 transition-colors p-7 sm:p-8 flex flex-col justify-between"
+                className="group rounded-2xl bg-white border border-[#E6DFD5] hover:border-[#1E4E8C]/55 transition-colors p-5 sm:p-8 flex flex-col justify-between"
               >
                 <div>
                   {/* Top Row: Official Company Logo & Sector Pill */}
-                  <div className="flex items-start justify-between gap-4 mb-6">
+                  <div className="flex items-center sm:items-start justify-between gap-2.5 sm:gap-4 mb-5 sm:mb-6">
                     <Link
                       to={`/services/${service.slug}`}
-                      className="h-20 px-4 rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0"
+                      className="w-28 sm:w-40 h-16 sm:h-20 px-2.5 sm:px-4 rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0 overflow-hidden"
                     >
                       <img
                         src={service.logo}
                         alt={`${service.companyName} official logo`}
-                        className="max-h-14 max-w-[160px] object-contain"
+                        className={`h-11 sm:h-14 w-auto max-w-full sm:max-w-[160px] object-contain ${service.logoScale || ""}`}
                       />
                     </Link>
-                    <span className="px-3 py-1 rounded-full bg-[#EEF4FA] text-[#1E4E8C] text-xs font-semibold shrink-0">
+                    <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#EEF4FA] text-[#1E4E8C] text-[11px] sm:text-xs font-semibold shrink-0 whitespace-nowrap">
                       {service.category}
                     </span>
                   </div>
@@ -141,25 +141,36 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Card Footer Actions */}
-                <div className="pt-4 border-t border-[#F8F5F0] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-[#F8F5F0] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
                   <Link
                     to={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
                   >
                     View Full Details
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </Link>
 
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1 text-xs text-[#8C6D51]">
-                      <Clock className="w-3.5 h-3.5" />
+                  <div className="flex flex-wrap items-center justify-between sm:justify-end gap-x-3 gap-y-2 w-full sm:w-auto">
+                    {service.website && (
+                      <a
+                        href={service.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="order-1 sm:order-none inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors whitespace-nowrap"
+                      >
+                        Website
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <span className="order-3 basis-full sm:order-none sm:basis-auto inline-flex items-center gap-1 text-[11px] sm:text-xs text-[#8C6D51] whitespace-nowrap">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
                       {service.timeline}
                     </span>
                     <a
                       href={buildServiceWhatsAppLink(service.companyName, service.title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EEF4FA] text-[#0B1F3A] text-xs font-semibold hover:bg-[#25D366] hover:text-white transition-colors"
+                      className="order-2 sm:order-none inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-[#EEF4FA] text-[#0B1F3A] text-xs font-semibold hover:bg-[#25D366] hover:text-white transition-colors whitespace-nowrap"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       WhatsApp

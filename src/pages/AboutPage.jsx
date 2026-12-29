@@ -164,10 +164,10 @@ export default function AboutPage() {
                 </h2>
               </div>
 
-              <div className="space-y-4 text-[#475569] text-sm sm:text-base leading-relaxed">
+              <div className="space-y-4 text-[#475569] text-sm sm:text-base leading-relaxed text-justify">
                 <p>
                   <strong className="text-[#0B1F3A] font-semibold">
-                    N. Nilupul Kavinda Dissanayaka
+                    Nilupul Dissanayaka
                   </strong>{" "}
                   is a Sri Lankan entrepreneur, software engineer, and corporate
                   leader based in Kandy. He serves as the{" "}
@@ -178,7 +178,7 @@ export default function AboutPage() {
                   <strong className="text-[#1E4E8C] font-semibold">
                     NetIT Technology
                   </strong>{" "}
-                  (established December 2022) and the{" "}
+                  (established December 2021) and the{" "}
                   <strong className="text-[#0B1F3A] font-semibold">
                     Founder, Chairman &amp; Group CEO
                   </strong>{" "}
@@ -273,6 +273,25 @@ export default function AboutPage() {
                   );
                 })}
               </div>
+
+              {/* Leadership & Team Collaboration Photo */}
+              <div className="rounded-2xl bg-white border border-[#E6DFD5] p-2 sm:p-3 shadow-sm">
+                <div className="rounded-xl overflow-hidden bg-[#F8F5F0]">
+                  <img
+                    src="/img4.jpg"
+                    alt="Nilupul Dissanayaka — Executive Leadership & Team Meeting"
+                    className="w-full h-auto sm:h-[340px] object-contain sm:object-cover object-center"
+                  />
+                </div>
+                <div className="pt-2.5 sm:pt-3 pb-1 px-1.5 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+                  <p className="font-display text-xs sm:text-sm font-bold text-[#0B1F3A]">
+                    Leadership &amp; Team Collaboration
+                  </p>
+                  <span className="text-[11px] font-semibold text-[#8C6D51] shrink-0">
+                    Kandy Office
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -315,11 +334,11 @@ export default function AboutPage() {
                 <div>
                   <div className="flex items-start justify-between gap-2.5 sm:gap-4 mb-3.5 sm:mb-5">
                     <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-                      <div className="h-11 sm:h-14 w-14 sm:w-20 px-1.5 sm:px-2 rounded-lg sm:rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0">
+                      <div className="h-11 sm:h-14 w-14 sm:w-20 px-1.5 sm:px-2 rounded-lg sm:rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0 overflow-hidden">
                         <img
                           src={company.logo}
                           alt={`${company.name} official logo`}
-                          className="max-h-8 sm:max-h-11 max-w-full object-contain"
+                          className={`h-8 sm:h-11 w-auto max-w-full object-contain ${company.logoScale || ""}`}
                         />
                       </div>
                       <div className="min-w-0">

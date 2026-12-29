@@ -13,22 +13,27 @@ const BRAND_LOGO_MAP = {
   netlanka: {
     src: "/netlankagroup.png",
     alt: "Net Lanka Group (Pvt) Ltd Logo",
+    scale: "scale-[1.25]",
   },
   netit: {
     src: "/netitlogoo.webp",
     alt: "NetIT Technology Logo",
+    scale: "scale-[1.55]",
   },
   travels: {
     src: "/netlankatravels.webp",
     alt: "Net Lanka Travels Logo",
+    scale: "",
   },
   media: {
     src: "/netmedialogo.webp",
     alt: "Net Media Hub Logo",
+    scale: "",
   },
   advisory: {
     src: "/netlankagroup.png",
     alt: "Net Lanka Group Business Advisory Logo",
+    scale: "scale-[1.25]",
   },
 };
 
@@ -46,7 +51,7 @@ export default function BrandMark({
       <img
         src={logo.src}
         alt={logo.alt}
-        className={`w-full h-full object-contain ${imgPadding}`}
+        className={`w-full h-full object-contain ${imgPadding} ${logo.scale}`}
       />
     </div>
   );

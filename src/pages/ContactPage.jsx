@@ -178,7 +178,7 @@ export default function ContactPage() {
                 <img
                   src="/netlankagroup.png"
                   alt="Net Lanka Group Logo"
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white p-1 object-contain shrink-0"
+                  className="h-11 sm:h-14 w-auto rounded-xl bg-white px-2 py-1 object-contain shrink-0"
                 />
               </div>
 

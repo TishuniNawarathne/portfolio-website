@@ -46,7 +46,7 @@ export default function HomePage() {
 
               <div className="space-y-3">
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#0B1F3A] leading-[1.08] tracking-tight">
-                  N. Nilupul Dissanayaka
+                  Nilupul Dissanayaka
                 </h1>
                 <p className="text-base sm:text-lg font-semibold text-[#1E4E8C]">
                   Chairman &amp; Group CEO, Net Lanka Group (Pvt) Ltd &middot; Founder &amp; CEO, NetIT Technology
@@ -151,18 +151,17 @@ export default function HomePage() {
           {/* Official Company Logo Cards — Each Links Directly to Its Dedicated Detail Page */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SERVICES_LIST.map((service) => (
-              <Link
+              <article
                 key={service.slug}
-                to={`/services/${service.slug}`}
                 className="group rounded-2xl bg-white border border-[#E6DFD5] p-6 hover:border-[#1E4E8C]/60 transition-colors flex flex-col justify-between"
               >
-                <div>
+                <Link to={`/services/${service.slug}`} className="block">
                   {/* Clean Official Company Logo Stage */}
-                  <div className="h-28 rounded-xl bg-white border border-[#F0EAE0] flex items-center justify-center p-4 mb-5">
+                  <div className="h-28 rounded-xl bg-white border border-[#F0EAE0] flex items-center justify-center p-4 mb-5 overflow-hidden">
                     <img
                       src={service.logo}
                       alt={`${service.companyName} official logo`}
-                      className="max-h-full max-w-full object-contain"
+                      className={`h-full w-auto max-w-full object-contain ${service.logoScale || ""}`}
                     />
                   </div>
 
@@ -176,15 +175,29 @@ export default function HomePage() {
                   <p className="text-sm text-[#475569] leading-relaxed mb-5">
                     {service.tagline}
                   </p>
-                </div>
+                </Link>
 
-                <div className="pt-4 border-t border-[#F8F5F0] flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#1E4E8C] group-hover:text-[#0B1F3A] transition-colors inline-flex items-center gap-1.5">
+                <div className="pt-4 border-t border-[#F8F5F0] flex items-center justify-between gap-4">
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="text-xs font-bold text-[#1E4E8C] group-hover:text-[#0B1F3A] transition-colors inline-flex items-center gap-1.5"
+                  >
                     View Company &amp; Services
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  </Link>
+                  {service.website && (
+                    <a
+                      href={service.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors shrink-0"
+                    >
+                      Website
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -229,7 +242,7 @@ export default function HomePage() {
                   <img
                     src="/netlankagroup.png"
                     alt="Net Lanka Group Logo"
-                    className="w-11 h-11 rounded-lg bg-white border border-white/20 object-contain p-1 shrink-0"
+                    className="h-12 sm:h-14 w-auto rounded-lg bg-white border border-white/20 object-contain px-2 py-1 shrink-0"
                   />
                   <div>
                     <p className="font-display text-sm font-bold text-white">
@@ -298,11 +311,11 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center sm:items-start justify-between gap-2.5 sm:gap-4 mb-4 sm:mb-5">
-                    <div className="h-11 sm:h-14 px-2.5 sm:px-3 rounded-lg sm:rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0">
+                    <div className="h-11 sm:h-14 px-2.5 sm:px-3 rounded-lg sm:rounded-xl bg-white border border-[#E6DFD5] flex items-center justify-center shrink-0 overflow-hidden">
                       <img
                         src={venture.logo}
                         alt={`${venture.name} logo`}
-                        className="h-8 sm:h-11 w-auto object-contain"
+                        className={`h-8 sm:h-11 w-auto object-contain ${venture.logoScale || ""}`}
                       />
                     </div>
                     <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#F8F5F0] text-[#8C6D51] text-[10px] sm:text-xs font-semibold whitespace-nowrap">
@@ -372,7 +385,7 @@ export default function HomePage() {
                 Ready to Discuss a Project or Partnership?
               </h2>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Connect directly with N. Nilupul Dissanayaka and the Net Lanka
+                Connect directly with Nilupul Dissanayaka and the Net Lanka
                 Group team in Kandy for technology, creative marketing,
                 or business registration inquiries.
               </p>

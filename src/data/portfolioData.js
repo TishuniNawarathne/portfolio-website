@@ -6,7 +6,7 @@
 
 export const PERSONAL_INFO = {
   shortName: "Nilupul Dissanayaka",
-  fullName: "N. Nilupul Kavinda Dissanayaka",
+  fullName: "Nilupul Dissanayaka",
   headlineRole: "Chairman & Group CEO",
   location: "Kandy, Sri Lanka",
   officeAddress: "No. 349, 2nd Floor, Kandy Road, Ampitiya, Kandy 20000, Sri Lanka",
@@ -64,6 +64,7 @@ export const VENTURES = [
     name: "Net Lanka Group (Pvt) Ltd",
     brandKey: "netlanka",
     logo: "/netlankagroup.png",
+    logoScale: "scale-[1.25]",
     role: "Founder, Chairman & Group CEO",
     established: "January 2024",
     website: "https://netlankagroup.com/",
@@ -80,8 +81,9 @@ export const VENTURES = [
     name: "NetIT Technology",
     brandKey: "netit",
     logo: "/netitlogoo.webp",
+    logoScale: "scale-[1.55]",
     role: "Founder, Owner & CEO",
-    established: "December 2022",
+    established: "December 2021",
     website: "https://netittechnology.com/",
     linkedSlug: "netit-technology",
     summary:
@@ -111,6 +113,7 @@ export const SERVICES_LIST = [
     companyName: "Net Lanka Group (Pvt) Ltd",
     brandKey: "netlanka",
     logo: "/netlankagroup.png",
+    logoScale: "scale-[1.25]",
     title: "Business Registration & Corporate Setup",
     shortTitle: "Net Lanka Group",
     tagline: "Legal, efficient company registration and strategic advisory for Sri Lankan entrepreneurs.",
@@ -139,6 +142,7 @@ export const SERVICES_LIST = [
     companyName: "NetIT Technology",
     brandKey: "netit",
     logo: "/netitlogoo.webp",
+    logoScale: "scale-[1.55]",
     title: "Technology & Software Solutions",
     shortTitle: "NetIT Technology",
     tagline:
@@ -146,7 +150,7 @@ export const SERVICES_LIST = [
     description:
       "Rapidly growing full-service software engineering arm powered by 40 skilled professionals — delivering 2,840+ projects for 2,245+ happy clients across corporate websites, e-commerce platforms, UI/UX design, and dependable technical support in Sri Lanka and overseas.",
     longDescription:
-      "Founded by N. Nilupul Dissanayaka in December 2022, NetIT Technology has grown rapidly into the flagship technology arm of the group. Backed by a dedicated team of 40 skilled professionals, the company has successfully delivered 2,840+ projects and earned the trust of 2,245+ happy clients across Sri Lanka and overseas. We engineer responsive corporate websites, React and Laravel web applications, e-commerce stores, mobile applications, and reliable IT & network systems built for speed, security, and long-term scale.",
+      "Founded by Nilupul Dissanayaka in December 2021, NetIT Technology has grown rapidly into the flagship technology arm of the group. Backed by a dedicated team of 40 skilled professionals, the company has successfully delivered 2,840+ projects and earned the trust of 2,245+ happy clients across Sri Lanka and overseas. We engineer responsive corporate websites, React and Laravel web applications, e-commerce stores, mobile applications, and reliable IT & network systems built for speed, security, and long-term scale.",
     deliverables: [
       "Corporate Websites & Custom Web Applications",
       "E-Commerce Stores & Payment Gateways",
@@ -201,7 +205,7 @@ export const CAREER_TIMELINE = [
       "Leading a diversified Sri Lankan business group of 75+ professionals spanning technology (NetIT Technology), digital marketing (Net Media Hub), and business registration.",
   },
   {
-    period: "Dec 2022 – Present",
+    period: "Dec 2021 – Present",
     title: "Founder, Owner & CEO",
     organization: "NetIT Technology — Kandy, Sri Lanka",
     description:
