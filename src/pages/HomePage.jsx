@@ -214,9 +214,9 @@ export default function HomePage() {
               <div className="w-full max-w-[390px] rounded-2xl bg-white/10 border border-white/15 p-3 shadow-sm">
                 <div className="rounded-xl overflow-hidden bg-[#10294B]">
                   <img
-                    src="/img2.png"
-                    alt="N. Nilupul Dissanayaka — Studio Portrait"
-                    className="w-full h-[380px] sm:h-[420px] object-cover object-top"
+                    src="/img3.jpg"
+                    alt="Nilupul Dissanayaka — Founder's Vision Portrait"
+                    className="w-full h-[380px] sm:h-[420px] object-cover object-center"
                   />
                 </div>
               </div>
