@@ -50,8 +50,8 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              Founder, Owner &amp; CEO of NetIT Technology and Founder, Chairman &amp;
-              Group CEO of Net Lanka Group (Pvt) Ltd — headquartered in Kandy, Sri Lanka.
+              Founder, Owner &amp; CEO of NetIT&nbsp;Technology and Founder, Chairman &amp;
+              Group CEO of Net&nbsp;Lanka&nbsp;Group&nbsp;(Pvt)&nbsp;Ltd — headquartered in Kandy, Sri Lanka.
             </p>
             <div className="flex items-center gap-2.5 pt-1">
               <a

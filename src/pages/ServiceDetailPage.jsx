@@ -89,22 +89,22 @@ export default function ServiceDetailPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3.5 pt-2">
                 <Link
                   to="/contact"
                   state={{ selectedService: service.title }}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0B1F3A] text-white text-sm font-semibold hover:bg-[#1E4E8C] transition-colors"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2.5 sm:px-6 sm:py-3.5 rounded-lg bg-[#0B1F3A] text-white text-[11.5px] sm:text-sm font-semibold hover:bg-[#1E4E8C] transition-colors whitespace-nowrap"
                 >
                   Request a Proposal
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </Link>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white border border-[#E6DFD5] text-[#0B1F3A] text-sm font-semibold hover:border-[#25D366] hover:text-[#15803d] transition-colors"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2.5 sm:px-6 sm:py-3.5 rounded-lg bg-white border border-[#E6DFD5] text-[#0B1F3A] text-[11.5px] sm:text-sm font-semibold hover:border-[#25D366] hover:text-[#15803d] transition-colors whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   WhatsApp Direct
                 </a>
                 {service.website && (
@@ -130,7 +130,7 @@ export default function ServiceDetailPage() {
                   className={`h-32 w-auto object-contain ${service.logoScale || ""}`}
                 />
                 <p className="mt-4 pt-4 border-t border-[#F8F5F0] w-full text-xs font-bold uppercase tracking-[0.16em] text-[#8C6D51]">
-                  A Net Lanka Group Venture
+                  A Net&nbsp;Lanka&nbsp;Group Venture
                 </p>
               </div>
             </div>
@@ -220,17 +220,17 @@ export default function ServiceDetailPage() {
           {/* NetIT Technology Office & Team Gallery */}
           {service.slug === "netit-technology" && (
             <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-              <div className="md:col-span-5 rounded-2xl bg-white border border-[#E6DFD5] p-2 sm:p-3 shadow-sm flex flex-col">
+              <div className="md:col-span-4 rounded-2xl bg-white border border-[#E6DFD5] p-2 sm:p-3 shadow-sm flex flex-col">
                 <div className="rounded-xl overflow-hidden bg-[#F8F5F0]">
                   <img
                     src="/img3.jpg"
                     alt="Nilupul Dissanayaka at NetIT Technology Head Office, Kandy"
-                    className="w-full h-auto sm:h-[360px] object-contain sm:object-cover sm:object-[center_72%]"
+                    className="w-full h-auto object-contain"
                   />
                 </div>
                 <div className="pt-2.5 sm:pt-3 pb-1 px-1.5 flex flex-wrap items-center justify-between gap-1.5">
                   <p className="font-display text-xs sm:text-sm font-bold text-[#0B1F3A]">
-                    NetIT Technology · Executive Office
+                    NetIT&nbsp;Technology &middot; Executive Office
                   </p>
                   <span className="text-[11px] font-semibold text-[#8C6D51] shrink-0">
                     Kandy
@@ -238,12 +238,12 @@ export default function ServiceDetailPage() {
                 </div>
               </div>
 
-              <div className="md:col-span-7 rounded-2xl bg-white border border-[#E6DFD5] p-2 sm:p-3 shadow-sm flex flex-col">
-                <div className="rounded-xl overflow-hidden bg-[#F8F5F0]">
+              <div className="md:col-span-8 rounded-2xl bg-white border border-[#E6DFD5] p-2 sm:p-3 shadow-sm flex flex-col">
+                <div className="rounded-xl overflow-hidden bg-[#F8F5F0] md:relative md:flex-1">
                   <img
                     src="/img4.jpg"
                     alt="NetIT Technology Engineering & Strategy Team Meeting"
-                    className="w-full h-auto sm:h-[360px] object-contain sm:object-cover object-center"
+                    className="w-full h-auto md:absolute md:inset-0 md:w-full md:h-full object-contain md:object-cover object-center"
                   />
                 </div>
                 <div className="pt-2.5 sm:pt-3 pb-1 px-1.5 flex flex-wrap items-center justify-between gap-1.5">
@@ -334,10 +334,9 @@ export default function ServiceDetailPage() {
                 <div className="flex items-center justify-between gap-4">
                   <Link
                     to={`/services/${item.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+                    className="text-xs font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
                   >
                     View Company Details
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   {item.website && (
                     <a
@@ -347,7 +346,7 @@ export default function ServiceDetailPage() {
                       className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors shrink-0"
                     >
                       Website
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   )}
                 </div>

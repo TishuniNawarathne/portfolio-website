@@ -118,9 +118,9 @@ export const SERVICES_LIST = [
     shortTitle: "Net Lanka Group",
     tagline: "Legal, efficient company registration and strategic advisory for Sri Lankan entrepreneurs.",
     description:
-      "End-to-end Private Limited (Pvt Ltd) and sole proprietorship registration, corporate documentation, and startup launch guidance directly through Net Lanka Group.",
+      "End-to-end Private Limited (Pvt Ltd) and sole proprietorship registration, corporate documentation, and startup launch guidance directly through Net\u00A0Lanka\u00A0Group.",
     longDescription:
-      "Starting a business in Sri Lanka should be clear and stress-free. Net Lanka Group's corporate advisory division guides entrepreneurs through company name approval, legal registration, documentation, and initial digital setup — helping founders establish compliant businesses and focus on commercial growth.",
+      "Starting a business in Sri Lanka should be clear and stress-free. Net\u00A0Lanka\u00A0Group's corporate advisory division guides entrepreneurs through company name approval, legal registration, documentation, and initial digital setup — helping founders establish compliant businesses and focus on commercial growth.",
     deliverables: [
       "Private Limited (Pvt Ltd) Company Registration",
       "Sole Proprietorship & Partnership Registration",
@@ -150,7 +150,7 @@ export const SERVICES_LIST = [
     description:
       "Rapidly growing full-service software engineering arm powered by 40 skilled professionals — delivering 2,840+ projects for 2,245+ happy clients across corporate websites, e-commerce platforms, UI/UX design, and dependable technical support in Sri Lanka and overseas.",
     longDescription:
-      "Founded by Nilupul Dissanayaka in December 2021, NetIT Technology has grown rapidly into the flagship technology arm of the group. Backed by a dedicated team of 40 skilled professionals, the company has successfully delivered 2,840+ projects and earned the trust of 2,245+ happy clients across Sri Lanka and overseas. We engineer responsive corporate websites, React and Laravel web applications, e-commerce stores, mobile applications, and reliable IT & network systems built for speed, security, and long-term scale.",
+      "Founded by Nilupul Dissanayaka in December 2021, NetIT\u00A0Technology has grown rapidly into the flagship technology arm of the group. Backed by a dedicated team of 40 skilled professionals, the company has successfully delivered 2,840+ projects and earned the trust of 2,245+ happy clients across Sri Lanka and overseas. We engineer responsive corporate websites, React and Laravel web applications, e-commerce stores, mobile applications, and reliable IT & network systems built for speed, security, and long-term scale.",
     deliverables: [
       "Corporate Websites & Custom Web Applications",
       "E-Commerce Stores & Payment Gateways",
@@ -178,7 +178,7 @@ export const SERVICES_LIST = [
     description:
       "Result-driven social media management, SEO, content production, paid advertising, and visual branding crafted to expand reach and generate qualified leads.",
     longDescription:
-      "Net Media Hub is the creative digital marketing arm under Net Lanka Group. Guided by the principle 'Creative Marketing. Real Results.', our team manages end-to-end social media channels, brand identity systems, search engine optimization, and targeted digital campaigns that turn audience attention into measurable revenue.",
+      "Net\u00A0Media\u00A0Hub is the creative digital marketing arm under Net\u00A0Lanka\u00A0Group. Guided by the principle 'Creative Marketing. Real Results.', our team manages end-to-end social media channels, brand identity systems, search engine optimization, and targeted digital campaigns that turn audience attention into measurable revenue.",
     deliverables: [
       "Social Media Management & Creative Production",
       "Search Engine Optimization (SEO) & Paid Ads",
@@ -200,14 +200,14 @@ export const CAREER_TIMELINE = [
   {
     period: "Jan 2024 – Present",
     title: "Founder, Chairman & Group CEO",
-    organization: "Net Lanka Group (Pvt) Ltd",
+    organization: "Net\u00A0Lanka\u00A0Group\u00A0(Pvt)\u00A0Ltd",
     description:
-      "Leading a diversified Sri Lankan business group of 75+ professionals spanning technology (NetIT Technology), digital marketing (Net Media Hub), and business registration.",
+      "Leading a diversified Sri Lankan business group of 75+ professionals spanning technology (NetIT\u00A0Technology), digital marketing (Net\u00A0Media\u00A0Hub), and business registration.",
   },
   {
     period: "Dec 2021 – Present",
     title: "Founder, Owner & CEO",
-    organization: "NetIT Technology — Kandy, Sri Lanka",
+    organization: "NetIT\u00A0Technology — Kandy, Sri Lanka",
     description:
       "Founded and rapidly scaled a software engineering, web development, mobile app, and digital solutions company to a team of 40 skilled professionals — delivering 2,840+ projects for 2,245+ happy local and international clients.",
   },

@@ -41,7 +41,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D51]">
                 <span className="w-7 h-[1.5px] bg-[#1E4E8C]" />
-                Chairman &amp; Group CEO · Net Lanka Group
+                Chairman &amp; Group CEO &middot; Net&nbsp;Lanka&nbsp;Group
               </div>
 
               <div className="space-y-3">
@@ -49,7 +49,7 @@ export default function HomePage() {
                   Nilupul Dissanayaka
                 </h1>
                 <p className="text-base sm:text-lg font-semibold text-[#1E4E8C]">
-                  Chairman &amp; Group CEO, Net Lanka Group (Pvt) Ltd &middot; Founder &amp; CEO, NetIT Technology
+                  Chairman &amp; Group CEO, Net&nbsp;Lanka&nbsp;Group&nbsp;(Pvt)&nbsp;Ltd &middot; Founder &amp; CEO, NetIT&nbsp;Technology
                 </p>
               </div>
 
@@ -60,17 +60,17 @@ export default function HomePage() {
               </p>
 
               {/* Clean Primary & Secondary Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3.5 pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#1E4E8C] text-white text-sm font-semibold hover:bg-[#0B1F3A] transition-colors"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2.5 sm:px-6 sm:py-3.5 rounded-lg bg-[#1E4E8C] text-white text-[11.5px] sm:text-sm font-semibold hover:bg-[#0B1F3A] transition-colors whitespace-nowrap"
                 >
                   Executive Profile
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white border border-[#E6DFD5] text-[#0B1F3A] text-sm font-semibold hover:border-[#1E4E8C] hover:text-[#1E4E8C] transition-colors"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2.5 sm:px-6 sm:py-3.5 rounded-lg bg-white border border-[#E6DFD5] text-[#0B1F3A] text-[11.5px] sm:text-sm font-semibold hover:border-[#1E4E8C] hover:text-[#1E4E8C] transition-colors whitespace-nowrap"
                 >
                   Schedule a Discussion
                 </Link>
@@ -135,7 +135,7 @@ export default function HomePage() {
                 Companies Under My Leadership
               </h2>
               <p className="mt-3 text-base text-[#475569]">
-                Specialized companies and divisions under Net Lanka Group delivering
+                Specialized companies and divisions under Net&nbsp;Lanka&nbsp;Group delivering
                 technology, digital marketing, and corporate setup across Sri Lanka.
               </p>
             </div>
@@ -180,10 +180,9 @@ export default function HomePage() {
                 <div className="pt-4 border-t border-[#F8F5F0] flex items-center justify-between gap-4">
                   <Link
                     to={`/services/${service.slug}`}
-                    className="text-xs font-bold text-[#1E4E8C] group-hover:text-[#0B1F3A] transition-colors inline-flex items-center gap-1.5"
+                    className="text-xs font-bold text-[#1E4E8C] group-hover:text-[#0B1F3A] transition-colors"
                   >
                     View Company &amp; Services
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   {service.website && (
                     <a
@@ -193,7 +192,7 @@ export default function HomePage() {
                       className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors shrink-0"
                     >
                       Website
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   )}
                 </div>
@@ -249,7 +248,7 @@ export default function HomePage() {
                       &ndash; Nilupul Dissanayaka
                     </p>
                     <p className="text-xs font-medium text-[#EADFD3]">
-                      Chairman &amp; Group CEO &middot; Net Lanka Group
+                      Chairman &amp; Group CEO &middot; Net&nbsp;Lanka&nbsp;Group
                     </p>
                   </div>
                 </footer>
@@ -346,22 +345,21 @@ export default function HomePage() {
                       </span>
                     ))}
                   </div>
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center justify-between gap-4 w-full">
                     <Link
                       to={`/services/${venture.linkedSlug}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors"
+                      className="text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:text-[#1E4E8C] transition-colors"
                     >
                       Details
-                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <a
                       href={venture.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors shrink-0"
                     >
                       Website
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </div>
                 </div>
@@ -385,27 +383,27 @@ export default function HomePage() {
                 Ready to Discuss a Project or Partnership?
               </h2>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Connect directly with Nilupul Dissanayaka and the Net Lanka
-                Group team in Kandy for technology, creative marketing,
+                Connect directly with Nilupul Dissanayaka and the Net&nbsp;Lanka&nbsp;Group
+                team in Kandy for technology, creative marketing,
                 or business registration inquiries.
               </p>
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap sm:flex-row gap-2.5 sm:gap-3.5 w-full lg:w-auto shrink-0">
+            <div className="flex flex-nowrap sm:flex-row gap-2 sm:gap-3.5 w-full lg:w-auto shrink-0">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-2.5 sm:px-7 sm:py-3.5 rounded-lg bg-white text-[#0B1F3A] text-xs sm:text-sm font-bold hover:bg-[#EEF4FA] transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2 px-2.5 py-2 sm:px-7 sm:py-3.5 rounded-lg bg-white text-[#0B1F3A] text-[11px] sm:text-sm font-bold hover:bg-[#EEF4FA] transition-colors whitespace-nowrap"
               >
                 Contact Office
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
               </Link>
               <a
                 href={PERSONAL_INFO.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-2.5 sm:px-7 sm:py-3.5 rounded-lg bg-[#1E4E8C] text-white text-xs sm:text-sm font-semibold hover:bg-[#25D366] transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2 px-2.5 py-2 sm:px-7 sm:py-3.5 rounded-lg bg-[#1E4E8C] text-white text-[11px] sm:text-sm font-semibold hover:bg-[#25D366] transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
                 WhatsApp Direct
               </a>
             </div>

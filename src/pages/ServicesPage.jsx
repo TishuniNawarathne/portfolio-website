@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, ArrowRight, ArrowUpRight, MessageCircle, Clock } from "lucide-react";
+import { Check, ArrowUpRight, MessageCircle, Clock } from "lucide-react";
 import {
   PERSONAL_INFO,
   SERVICE_CATEGORIES,
@@ -47,8 +47,8 @@ export default function ServicesPage() {
             </h1>
             <p className="mt-4 text-base text-[#475569] leading-relaxed">
               Explore every company and service under{" "}
-              <strong className="text-[#0B1F3A]">Net Lanka Group (Pvt) Ltd</strong>{" "}
-              and <strong className="text-[#0B1F3A]">NetIT Technology</strong>.
+              <strong className="text-[#0B1F3A] whitespace-nowrap">Net Lanka Group (Pvt) Ltd</strong>{" "}
+              and <strong className="text-[#0B1F3A] whitespace-nowrap">NetIT Technology</strong>.
               Click any company below to open its dedicated page with full details
               and deliverables.
             </p>
@@ -56,7 +56,7 @@ export default function ServicesPage() {
 
           {/* Minimal Sector Filter Tabs */}
           <div
-            className="mt-8 flex flex-wrap gap-2"
+            className="mt-8 flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2"
             role="tablist"
             aria-label="Filter companies and services by sector"
           >
@@ -69,7 +69,7 @@ export default function ServicesPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                  className={`flex-1 sm:flex-none px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[11px] sm:text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap text-center ${
                     isSelected
                       ? "bg-[#0B1F3A] text-white border-[#0B1F3A]"
                       : "bg-white text-[#0B1F3A] border-[#E6DFD5] hover:border-[#1E4E8C] hover:text-[#1E4E8C]"
@@ -144,10 +144,9 @@ export default function ServicesPage() {
                 <div className="pt-4 border-t border-[#F8F5F0] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
                   <Link
                     to={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
+                    className="text-xs sm:text-sm font-bold text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors"
                   >
                     View Full Details
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </Link>
 
                   <div className="flex flex-wrap items-center justify-between sm:justify-end gap-x-3 gap-y-2 w-full sm:w-auto">
@@ -159,7 +158,7 @@ export default function ServicesPage() {
                         className="order-1 sm:order-none inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#1E4E8C] hover:text-[#0B1F3A] transition-colors whitespace-nowrap"
                       >
                         Website
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                       </a>
                     )}
                     <span className="order-3 basis-full sm:order-none sm:basis-auto inline-flex items-center gap-1 text-[11px] sm:text-xs text-[#8C6D51] whitespace-nowrap">
